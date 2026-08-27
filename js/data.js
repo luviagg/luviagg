@@ -300,12 +300,31 @@ const MODULES_CONFIG = [
     label: 'Red / Rates',
     icon: '🌐',
     color: '#60a5fa',
-    subtitle: 'Optimización de conexión al servidor',
+    subtitle: 'Optimización de conexión al servidor y registro de balas',
     sections: [
       {
-        title: 'Configuración de Red',
+        title: '💡 Guía Rápida: Servidor Fluido vs Lento',
+        games: ['cs15', 'cs16', 'cscz'],
+        infoCard: {
+          icon: '🚀',
+          title: '¿Cómo configurar tus Rates según el servidor y tu conexión?',
+          text: `<b>🟢 Servidor Fluido / LAN / Fibra Óptica (Ping < 35ms, 0% Choke/Loss):</b><br>
+          • <code>rate 100000</code> (o <code>25000</code>) | <code>cl_cmdrate 101</code> | <code>cl_updaterate 101</code><br>
+          • <code>ex_interp 0.01</code> (o <code>0.009</code> en competitivo) | <code>cl_cmdbackup 2</code><br>
+          <i>→ Registro pixel-perfect instantáneo en la cabeza del rival.</i><br><br>
+          <b>🟡 Servidor con Choke (> 0% en net_graph 3):</b><br>
+          • El servidor no puede procesar o enviarte tantos paquetes por segundo.<br>
+          • <b>Solución:</b> Bajar <code>cl_updaterate</code> de 101 a <b>80</b> o <b>60</b>, y <code>rate</code> a <b>20000</b> o <b>25000</b>.<br><br>
+          <b>🔴 Servidor con Pérdida / Lag / WiFi (Loss > 0% o Ping > 70ms):</b><br>
+          • Se pierden paquetes en la red. Si el interp está muy bajo, los enemigos se "teletransportan".<br>
+          • <b>Solución:</b> Subir <code>cl_cmdbackup</code> a <b>4</b> o <b>6</b> (reenvío de respaldo) y <code>ex_interp</code> a <b>0.033</b> o <b>0.05</b> para suavizar la animación.`
+        },
+        vars: []
+      },
+      {
+        title: 'Velocidad y Transferencia (GoldSrc)',
+        games: ['cs15', 'cs16', 'cscz'],
         vars: [
-          // --- CS 1.6 Network ---
           {
             cvar: 'rate',
             label: 'Rate (Velocidad de datos) - CS 1.6',
@@ -313,61 +332,83 @@ const MODULES_CONFIG = [
             default: 25000,
             min: 2500, max: 100000, step: 500,
             presets: [
-              { label: 'ADSL', value: 9999 },
-              { label: 'LAN / Fibra', value: 25000 },
-              { label: '100K (AWP)', value: 100000 },
+              { label: 'ADSL (Lento)', value: 9999 },
+              { label: 'Servidor Normal', value: 20000 },
+              { label: 'LAN / Fibra (Estándar)', value: 25000 },
+              { label: '100K (Máximo / Pro AWP)', value: 100000 },
             ],
-            desc: 'Velocidad máxima de transferencia para GoldSrc. LAN/Fibra recomendado: 25000.',
+            desc: 'Límite máximo de bytes por segundo entre cliente y servidor. <span class="tip">Fibra/LAN: usar 25000 o 100000. Si notas choke en servers comunitarios, bajar a 20000.</span>',
             games: ['cs15', 'cs16', 'cscz'],
             steam: true, nosteam: true,
           },
           {
             cvar: 'cl_cmdrate',
-            label: 'Comandos por Segundo (cmdrate) - GoldSrc',
+            label: 'Comandos Enviados (cmdrate)',
             type: 'range',
             default: 101,
             min: 30, max: 102, step: 1,
-            desc: 'Cantidad de comandos enviados por segundo. Recomendado: 101.',
+            presets: [
+              { label: '60 (Modem/Lento)', value: 60 },
+              { label: '80 (Medio)', value: 80 },
+              { label: '101 (Competitivo 100fps)', value: 101 },
+            ],
+            desc: 'Cantidad de paquetes de movimiento y disparo enviados al servidor por segundo. <span class="tip">Sincronizar con tus FPS máximos (101 para 100 FPS).</span>',
             games: ['cs15', 'cs16', 'cscz'],
             steam: true, nosteam: true,
           },
           {
             cvar: 'cl_updaterate',
-            label: 'Actualizaciones del Servidor - GoldSrc',
+            label: 'Actualizaciones Recibidas (updaterate)',
             type: 'range',
             default: 101,
             min: 30, max: 102, step: 1,
-            desc: 'Paquetes recibidos del servidor por segundo. Recomendado: 101.',
+            presets: [
+              { label: '60 (Servers lentos)', value: 60 },
+              { label: '80 (Antichoke)', value: 80 },
+              { label: '101 (Competitivo 1000 FPS)', value: 101 },
+            ],
+            desc: 'Paquetes de posición recibidos del servidor por segundo. Si experimentas <b>Choke</b> en servidores lentos, bajalo a 80 o 60.',
             games: ['cs15', 'cs16', 'cscz'],
             steam: true, nosteam: true,
           },
           {
             cvar: 'cl_cmdbackup',
-            label: 'Backup de Comandos',
+            label: 'Paquetes de Respaldo (cmdbackup)',
             type: 'range',
             default: 2,
             min: 1, max: 10, step: 1,
-            desc: 'Comandos de respaldo enviados. Subir a 6 mejora el registro con pérdida de paquetes.',
-            games: ['cs15', 'cs16', 'cscz'],
-            steam: true, nosteam: true,
-          },
-          {
-            cvar: 'cl_dlmax',
-            label: 'Descarga Máxima (KB/s)',
-            type: 'range',
-            default: 1024,
-            min: 0, max: 1024, step: 64,
-            desc: 'Velocidad máxima de descarga de modelos/sonidos del servidor.',
+            presets: [
+              { label: '2 (LAN / Fibra)', value: 2 },
+              { label: '4 (Conexión Regular)', value: 4 },
+              { label: '6 (Pérdida / WiFi / AWP)', value: 6 },
+            ],
+            desc: 'Número de comandos previos reenviados en cada paquete para compensar pérdidas. <span class="tip">Subir a 4-6 si tienes Loss en net_graph.</span>',
             games: ['cs15', 'cs16', 'cscz'],
             steam: true, nosteam: true,
           },
           {
             cvar: 'ex_interp',
-            label: 'Interpolación (ex_interp)',
-            type: 'number',
+            label: 'Interpolación de Modelos (ex_interp)',
+            type: 'select',
+            options: [
+              { value: '0.01',  label: '0.01 — Competitivo / LAN / Fibra (Registro directo)' },
+              { value: '0.009', label: '0.009 — ESL / Competitivo estricto (101 tick)' },
+              { value: '0.033', label: '0.033 — Equilibrado para servers 60-100 tick' },
+              { value: '0.05',  label: '0.05 — Suave para conexiones inestables / Ping alto' },
+              { value: '0.1',   label: '0.1 — Default clásico GoldSrc (máxima suavidad)' },
+            ],
             default: '0.01',
-            placeholder: '0.01',
-            desc: 'Interpolación de entidades. 0.01 es el valor más bajo y recomendado para LAN/Fibra.',
+            desc: 'Tiempo de interpolación entre posiciones de jugadores. <span class="tip">0.01 muestra la posición real exacta del enemigo para dar disparos precisos. Con lag, subir a 0.033 o 0.05.</span>',
+            games: ['cs15', 'cs16', 'cscz'],
+            steam: true, nosteam: true,
+          },
+          {
+            cvar: 'cl_resend',
+            label: 'Tiempo de Reenvío (cl_resend)',
+            type: 'range',
+            default: 6,
+            min: 1, max: 10, step: 1,
+            desc: 'Segundos que el cliente espera antes de reenviar el paquete de conexión inicial al servidor.',
             games: ['cs15', 'cs16', 'cscz'],
             steam: true, nosteam: true,
           },
@@ -376,7 +417,7 @@ const MODULES_CONFIG = [
             label: 'Compensación de Lag (cl_lc)',
             type: 'toggle',
             default: 1,
-            desc: 'Compensación de lag del lado del cliente. Siempre en 1 para juego competitivo.',
+            desc: 'Compensación de lag del lado del cliente. <span class="tip">Siempre en 1 para que el servidor compense el ping en tus tiros.</span>',
             games: ['cs15', 'cs16', 'cscz'],
             steam: true, nosteam: true,
           },
@@ -385,12 +426,116 @@ const MODULES_CONFIG = [
             label: 'Predicción de Armas (cl_lw)',
             type: 'toggle',
             default: 1,
-            desc: 'Predicción de disparos del lado del cliente. Siempre en 1.',
+            desc: 'Muestra los disparos y animaciones de armas de inmediato sin esperar confirmación del server. Siempre en 1.',
             games: ['cs15', 'cs16', 'cscz'],
             steam: true, nosteam: true,
           },
+        ]
+      },
+      {
+        title: 'Monitor de Red (Net Graph)',
+        games: ['cs15', 'cs16', 'cscz', 'css'],
+        vars: [
+          {
+            cvar: 'net_graph',
+            label: 'Gráfico de Red en Pantalla',
+            type: 'select',
+            options: [
+              { value: '0', label: '0 — Desactivado (Pantalla limpia)' },
+              { value: '1', label: '1 — Gráfico continuo y estadísticas' },
+              { value: '2', label: '2 — Gráfico detallado de carga' },
+              { value: '3', label: '3 — Estadísticas compactas (FPS, Ping, Choke, Loss)' },
+            ],
+            default: '0',
+            desc: 'Muestra estadísticas en vivo de la conexión. <span class="tip">net_graph 3 es el modo preferido por pro players para monitorear FPS, Ping y Choke.</span>',
+            games: ['cs15', 'cs16', 'cscz', 'css'],
+            steam: true, nosteam: true,
+          },
+          {
+            cvar: 'net_graphpos',
+            label: 'Posición del Net Graph',
+            type: 'select',
+            options: [
+              { value: '1', label: '1 — Esquina Inferior Derecha' },
+              { value: '2', label: '2 — Centro Inferior' },
+              { value: '3', label: '3 — Esquina Inferior Izquierda' },
+            ],
+            default: '1',
+            desc: 'Ubicación horizontal en pantalla del medidor de red.',
+            games: ['cs15', 'cs16', 'cscz', 'css'],
+            steam: true, nosteam: true,
+          },
+          {
+            cvar: 'net_graphwidth',
+            label: 'Ancho del Net Graph (Píxeles)',
+            type: 'range',
+            default: 192,
+            min: 100, max: 400, step: 10,
+            desc: 'Ancho total en píxeles del gráfico en pantalla.',
+            games: ['cs15', 'cs16', 'cscz', 'css'],
+            steam: true, nosteam: true,
+          },
+          {
+            cvar: 'net_scale',
+            label: 'Escala del Gráfico (net_scale)',
+            type: 'range',
+            default: 5,
+            min: 1, max: 20, step: 1,
+            desc: 'Escala vertical del gráfico de red en pantalla.',
+            games: ['cs15', 'cs16', 'cscz', 'css'],
+            steam: true, nosteam: true,
+          },
+        ]
+      },
+      {
+        title: 'Descargas de Servidores Comunitarios',
+        games: ['cs15', 'cs16', 'cscz'],
+        vars: [
+          {
+            cvar: 'cl_dlmax',
+            label: 'Descarga Máxima por Paquete (cl_dlmax)',
+            type: 'range',
+            default: 1024,
+            min: 128, max: 1024, step: 64,
+            desc: 'Tamaño máximo de fragmento para descargas del servidor. 1024 acelera la entrada a servidores.',
+            games: ['cs15', 'cs16', 'cscz'],
+            steam: true, nosteam: true,
+          },
+          {
+            cvar: 'cl_allowdownload',
+            label: 'Permitir Descargar Mapas y Sonidos',
+            type: 'toggle',
+            default: 1,
+            desc: 'Descarga automáticamente contenido personalizado que falte en tu PC al entrar a un servidor.',
+            games: ['cs15', 'cs16', 'cscz'],
+            steam: true, nosteam: true,
+          },
+          {
+            cvar: 'cl_allowupload',
+            label: 'Permitir Subir Grafiti (Upload)',
+            type: 'toggle',
+            default: 1,
+            desc: 'Permite enviar tu spray personalizado al servidor para que otros lo vean.',
+            games: ['cs15', 'cs16', 'cscz'],
+            steam: true, nosteam: true,
+          },
+          {
+            cvar: 'cl_download_ingame',
+            label: 'Descargas Durante la Partida',
+            type: 'toggle',
+            default: 1,
+            desc: 'Permite descargar sprays o sonidos de jugadores en tiempo real sin desconectarte.',
+            games: ['cs15', 'cs16', 'cscz'],
+            steam: true, nosteam: true,
+          },
+        ]
+      },
 
-          // --- CS:Source Network ---
+      // --- CS:Source Network ---
+      {
+        title: 'Configuración de Red - CS:Source',
+        games: ['css'],
+        vars: [
           {
             cvar: 'rate',
             label: 'Rate (Velocidad de datos) - CS:S',
@@ -421,8 +566,14 @@ const MODULES_CONFIG = [
             games: ['css'],
             steam: true, nosteam: false,
           },
+        ]
+      },
 
-          // --- CS2 Network ---
+      // --- CS2 Network ---
+      {
+        title: 'Configuración de Red - CS2',
+        games: ['cs2'],
+        vars: [
           {
             cvar: 'rate',
             label: 'Rate (Velocidad de datos) - CS2',
@@ -591,6 +742,34 @@ const MODULES_CONFIG = [
             default: 300,
             min: 0, max: 300, step: 10,
             desc: 'Cantidad máxima de decals renderizados por el cliente. Sincronizar con mp_decals.',
+            games: ['cs15', 'cs16', 'cscz'],
+            steam: true, nosteam: true,
+          },
+          {
+            cvar: 'gl_fog',
+            label: 'Niebla OpenGL (gl_fog)',
+            type: 'toggle',
+            default: 0,
+            desc: 'Niebla atmosférica en mapas. <span class="tip">0 = desactivar para máxima visibilidad de enemigos a larga distancia.</span>',
+            games: ['cs15', 'cs16', 'cscz'],
+            steam: true, nosteam: true,
+          },
+          {
+            cvar: 'gl_clear',
+            label: 'Limpieza de Buffer OpenGL (gl_clear)',
+            type: 'toggle',
+            default: 0,
+            desc: 'Limpia el buffer de color en cada frame. <span class="tip">0 para mejor rendimiento. Activar en 1 solo si ves artefactos gráficos en texturas transparentes.</span>',
+            games: ['cs15', 'cs16', 'cscz'],
+            steam: true, nosteam: true,
+          },
+          {
+            cvar: 'cl_nosmooth',
+            label: 'Desactivar Suavizado de Jugadores (cl_nosmooth)',
+            type: 'toggle',
+            default: 0,
+            desc: 'Desactiva el suavizado de interpolación en colisiones entre jugadores.',
+            games: ['cs15', 'cs16', 'cscz'],
             steam: true, nosteam: true,
           },
         ]
@@ -986,6 +1165,44 @@ const MODULES_CONFIG = [
             ],
             default: '0',
             desc: 'Tipo de efecto de reverberación del sonido. <span class="tip">0 = sin eco para escuchar los pasos más claramente. El eco puede enmascarar direcciones de sonido.</span>',
+            games: ['cs15', 'cs16', 'cscz'],
+            steam: true, nosteam: true,
+          },
+          {
+            cvar: 'hisound',
+            label: 'Calidad de Audio Alta (22kHz)',
+            type: 'toggle',
+            default: 1,
+            desc: 'Fuerza sonido de alta calidad a 22kHz (1) o baja a 11kHz (0). Mantener en 1 para escuchar detalles de pasos.',
+            games: ['cs15', 'cs16', 'cscz'],
+            steam: true, nosteam: true,
+          },
+          {
+            cvar: 's_eax',
+            label: 'Efectos EAX de Audio',
+            type: 'toggle',
+            default: 0,
+            desc: 'Efectos de sonido ambiental EAX. <span class="tip">Desactivar (0) para audio estéreo directo y sin latencia espacial.</span>',
+            games: ['cs15', 'cs16', 'cscz'],
+            steam: true, nosteam: true,
+          },
+          {
+            cvar: 's_a3d',
+            label: 'Aceleración Aureal 3D (A3D)',
+            type: 'toggle',
+            default: 0,
+            desc: 'Procesamiento de sonido 3D antiguo. Mantener en 0 en sistemas modernos para evitar distorsiones.',
+            games: ['cs15', 'cs16', 'cscz'],
+            steam: true, nosteam: true,
+          },
+          {
+            cvar: 'suitvolume',
+            label: 'Volumen de Traje / Protección (HE)',
+            type: 'range',
+            default: 0.25,
+            min: 0, max: 1, step: 0.05,
+            desc: 'Volumen del impacto sonoro del traje al recibir disparos o granadas. Bajar a 0.2 para que no tape los pasos.',
+            games: ['cs15', 'cs16', 'cscz'],
             steam: true, nosteam: true,
           },
         ]
@@ -1635,6 +1852,54 @@ const PREDEFINED_ALIASES = [
         `alias "hand_left" "cl_righthand 0; alias toggle_hand hand_right; echo --- MANO IZQUIERDA ---"`,
         `alias "hand_right" "cl_righthand 1; alias toggle_hand hand_left; echo --- MANO DERECHA ---"`,
         `bind "${alias.bindKey}" "toggle_hand"`
+      ];
+    }
+  },
+  {
+    id: 'quick_switch',
+    label: 'Quick Switch AWP / Sniper (Fast Zoom)',
+    icon: '🎯',
+    desc: 'Cambia instantáneamente al cuchillo y vuelve al arma principal con una sola tecla para cancelar el zoom y acelerar el re-armado.',
+    bindKey: 'q',
+    enabled: false,
+    generate: (alias) => {
+      if (!alias.enabled) return [];
+      return [
+        `alias "+quickswitch" "slot3"`,
+        `alias "-quickswitch" "slot1"`,
+        `bind "${alias.bindKey}" "+quickswitch"`
+      ];
+    }
+  },
+  {
+    id: 'drop_bomb',
+    label: 'Drop C4 Instantáneo',
+    icon: '💣',
+    desc: 'Selecciona la bomba C4, la tira al suelo de inmediato y regresa a tu arma principal en un milisegundo.',
+    bindKey: 'c',
+    enabled: false,
+    generate: (alias) => {
+      if (!alias.enabled) return [];
+      return [
+        `alias "drop_c4" "use weapon_c4; drop; slot1"`,
+        `bind "${alias.bindKey}" "drop_c4"`
+      ];
+    }
+  },
+  {
+    id: 'clutch_mute',
+    label: 'Modo Clutch / Mute de Compañeros (1vX)',
+    icon: '🎧',
+    desc: 'Silencia la voz de tus compañeros durante situaciones 1vX para concentrarte en los pasos del rival y reactiva la voz con la misma tecla.',
+    bindKey: 'k',
+    enabled: false,
+    generate: (alias) => {
+      if (!alias.enabled) return [];
+      return [
+        `alias "clutch_toggle" "clutch_on"`,
+        `alias "clutch_on" "voice_scale 0; echo --- MODO CLUTCH: VOZ MUTEADA ---; alias clutch_toggle clutch_off"`,
+        `alias "clutch_off" "voice_scale 0.75; echo --- MODO CLUTCH: VOZ ACTIVADA ---; alias clutch_toggle clutch_on"`,
+        `bind "${alias.bindKey}" "clutch_toggle"`
       ];
     }
   },

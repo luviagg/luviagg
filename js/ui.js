@@ -133,9 +133,21 @@ function renderCvarModule(mod, state) {
     if (section.games && !section.games.includes(game)) continue;
 
     let sectionHtml = '';
-    for (const varDef of section.vars) {
-      if (varDef.games && !varDef.games.includes(game)) continue;
-      sectionHtml += buildControlRow(varDef, vars[varDef.cvar] ?? varDef.default, mod.id, state.platform);
+
+    if (section.infoCard) {
+      sectionHtml += `<div class="cfg-guide-card" style="background:rgba(96,165,250,0.06); border:1px solid rgba(96,165,250,0.22); border-radius:var(--r-md); padding:12px 14px; margin-bottom:14px; font-size:12px; line-height:1.5;">
+        <div style="font-weight:700; color:var(--text-1); margin-bottom:6px; display:flex; align-items:center; gap:6px;">
+          <span>${section.infoCard.icon || '💡'}</span> <span>${section.infoCard.title}</span>
+        </div>
+        <div style="color:var(--text-2);">${section.infoCard.text}</div>
+      </div>`;
+    }
+
+    if (section.vars) {
+      for (const varDef of section.vars) {
+        if (varDef.games && !varDef.games.includes(game)) continue;
+        sectionHtml += buildControlRow(varDef, vars[varDef.cvar] ?? varDef.default, mod.id, state.platform);
+      }
     }
 
     if (sectionHtml) {
