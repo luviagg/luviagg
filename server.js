@@ -54,17 +54,31 @@ ${sectionsHtml}
             </ul>
           </div>`;
 
-        // Reemplazar bloque en index.html
-        htmlContent = htmlContent.replace(/<div id="social-networks-dynamic-section">[\s\S]*?<\/div>/, newDynamicBlock);
+        // Reemplazar bloque en index.html de manera precisa y segura
+        htmlContent = htmlContent.replace(
+          /<div id="social-networks-dynamic-section">[\s\S]*?<\/div>(\s*<ul class="neon-list" id="social-links-list"[\s\S]*?<\/div>\s*<\/div>)?/,
+          newDynamicBlock
+        );
 
         // Reemplazar Client AdSense
         if (data.adsenseClient) {
           htmlContent = htmlContent.replace(/client=ca-pub-\d+/, `client=${data.adsenseClient}`);
         }
 
-        // Reemplazar Título AdBlock
+        // Reemplazar Título AdBlock (solo dentro de #adblock-modal)
         if (data.adblockTitle) {
-          htmlContent = htmlContent.replace(/(<h2[^>]*>)([\s\S]*?)(<\/h2>)/, `$1\n        ${data.adblockTitle}\n      $3`);
+          htmlContent = htmlContent.replace(
+            /(<div id="adblock-modal"[\s\S]*?<h2[^>]*>)([\s\S]*?)(<\/h2>)/,
+            `$1\n        ${data.adblockTitle}\n      $3`
+          );
+        }
+
+        // Reemplazar Mensaje AdBlock si vino
+        if (data.adblockMsg) {
+          htmlContent = htmlContent.replace(
+            /(<div id="adblock-modal"[\s\S]*?<p[^>]*>)([\s\S]*?)(<\/p>)/,
+            `$1\n        ${data.adblockMsg}\n      $3`
+          );
         }
 
         fs.writeFileSync(indexPath, htmlContent, 'utf8');
