@@ -3274,3 +3274,36 @@ body.theme-matrix-code {
   border-color: #33ff99;
   transform: scale(1.02);
 }
+
+/* ── Optimizer Button Neon Blink / Glow Pulse ── */
+.btn-optimizer-pulse {
+  position: relative;
+  overflow: hidden;
+  animation: optimizer-pulse 1.8s infinite alternate ease-in-out;
+  border: 1px solid rgba(0, 255, 136, 0.6) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.3px;
+}
+
+@keyframes optimizer-pulse {
+  0% {
+    background: linear-gradient(135deg, rgba(0, 255, 136, 0.12), rgba(0, 204, 255, 0.06));
+    box-shadow: 0 0 4px rgba(0, 255, 136, 0.2), inset 0 0 4px rgba(0, 255, 136, 0.1);
+    border-color: rgba(0, 255, 136, 0.4);
+    transform: scale(1);
+  }
+  50% {
+    background: linear-gradient(135deg, rgba(0, 255, 136, 0.28), rgba(0, 204, 255, 0.18));
+    box-shadow: 0 0 16px rgba(0, 255, 136, 0.6), 0 0 25px rgba(0, 204, 255, 0.35), inset 0 0 8px rgba(0, 255, 136, 0.3);
+    border-color: rgba(0, 255, 136, 0.95);
+    color: #ffffff !important;
+    transform: scale(1.02);
+  }
+  100% {
+    background: linear-gradient(135deg, rgba(0, 255, 136, 0.12), rgba(0, 204, 255, 0.06));
+    box-shadow: 0 0 4px rgba(0, 255, 136, 0.2), inset 0 0 4px rgba(0, 255, 136, 0.1);
+    border-color: rgba(0, 255, 136, 0.4);
+    transform: scale(1);
+  }
+}
+

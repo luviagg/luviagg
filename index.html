@@ -133,7 +133,7 @@
         <!-- Default Sidebar View -->
         <div id="sidebar-default-view">
           <div class="sidebar-collapse-wrap" style="margin-bottom: 6px;">
-            <button class="sidebar-collapse-btn" id="btn-collapse-optimizer" title="Ver Guía de Optimización y Desbloqueo de FPS" style="background: linear-gradient(135deg, rgba(0, 255, 136, 0.14), rgba(0, 204, 255, 0.08)); border-color: rgba(0, 255, 136, 0.35); color: var(--accent);">
+            <button class="sidebar-collapse-btn btn-optimizer-pulse" id="btn-collapse-optimizer" title="Ver Guía de Optimización y Desbloqueo de FPS">
               <span>⚡ Optimizar FPS / VSync</span>
             </button>
           </div>
@@ -524,11 +524,24 @@
 
           <!-- Optimizer & FPS Uncap Content View -->
           <div id="optimizer-content-view" class="hidden" style="padding: 10px 0;">
-            <div class="graffiti-header" style="margin-bottom: 24px;">
+            <div class="graffiti-header" style="margin-bottom: 20px;">
               <h2 class="section-title" style="color: var(--accent); display: flex; align-items: center; gap: 8px;">
                 <span>⚡</span> Guía de Optimización y Desbloqueo de FPS
               </h2>
               <p class="section-subtitle">Aprende a eliminar limitadores de motor, quitar la sincronización vertical (VSync) e input lag al 100%.</p>
+            </div>
+
+            <!-- CARTEL DESTACADO MUY RECOMENDADO -->
+            <div style="background: linear-gradient(135deg, rgba(0, 255, 136, 0.14), rgba(0, 204, 255, 0.08)); border: 1px solid rgba(0, 255, 136, 0.4); border-radius: var(--r-md); padding: 16px 20px; margin-bottom: 20px; box-shadow: 0 0 20px rgba(0, 255, 136, 0.15); display: flex; gap: 14px; align-items: flex-start;">
+              <div style="font-size: 28px; line-height: 1; filter: drop-shadow(0 0 8px rgba(0,255,136,0.5));">⭐</div>
+              <div>
+                <div style="font-size: 15px; font-weight: 700; color: var(--accent); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px;">
+                  ¡Paso Obligatorio para Jugadores Competitivos!
+                </div>
+                <div style="font-size: 12.5px; color: var(--text-1); line-height: 1.55;">
+                  Es <strong>muy recomendado</strong> realizar estas configuraciones tanto en Counter-Strike como <strong>para cualquier otro juego competitivo o shooter</strong> (CS2, Valorant, Apex, TF2, etc.). Al desactivar la sincronización vertical en los controladores de tu tarjeta gráfica y en el motor del juego, eliminas por completo el retraso del mouse (input lag), ganás respuesta instantánea en cada disparo y aprovechás el 100% de la tasa de refresco real de tu monitor.
+                </div>
+              </div>
             </div>
 
             <div style="display: flex; flex-direction: column; gap: 20px;">
