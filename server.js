@@ -54,11 +54,17 @@ ${sectionsHtml}
             </ul>
           </div>`;
 
-        // Reemplazar bloque en index.html de manera precisa y segura
-        htmlContent = htmlContent.replace(
-          /<div id="social-networks-dynamic-section">[\s\S]*?<\/div>(\s*<ul class="neon-list" id="social-links-list"[\s\S]*?<\/div>\s*<\/div>)?/,
-          newDynamicBlock
-        );
+        // Reemplazar bloque en index.html de manera 100% limpia y precisa usando posiciones
+        const startMarker = '<div id="social-networks-dynamic-section">';
+        const endMarker = '<div class="sidebar-footer">';
+        const startIdx = htmlContent.indexOf(startMarker);
+        const endIdx = htmlContent.indexOf(endMarker);
+
+        if (startIdx !== -1 && endIdx !== -1) {
+          htmlContent = htmlContent.substring(0, startIdx) + 
+            newDynamicBlock + '\n        </div>\n\n        ' + 
+            htmlContent.substring(endIdx);
+        }
 
         // Reemplazar Client AdSense
         if (data.adsenseClient) {
