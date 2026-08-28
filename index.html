@@ -132,6 +132,12 @@
       <nav id="sidebar">
         <!-- Default Sidebar View -->
         <div id="sidebar-default-view">
+          <div class="sidebar-collapse-wrap" style="margin-bottom: 6px;">
+            <button class="sidebar-collapse-btn" id="btn-collapse-optimizer" title="Ver Guía de Optimización y Desbloqueo de FPS" style="background: linear-gradient(135deg, rgba(0, 255, 136, 0.14), rgba(0, 204, 255, 0.08)); border-color: rgba(0, 255, 136, 0.35); color: var(--accent);">
+              <span>⚡ Optimizar FPS / VSync</span>
+            </button>
+          </div>
+
           <div class="sidebar-collapse-wrap">
             <button class="sidebar-collapse-btn open" id="btn-collapse-modules" title="Colapsar/Expandir CREAR CFG">
               <span>📝 CREAR CFG</span>
@@ -513,6 +519,97 @@
               <div class="placeholder-tool-desc" id="placeholder-desc">
                 Permitirá personalizar completamente la interfaz, visor de vida, radar y tabla de puntuación para el juego seleccionado.
               </div>
+            </div>
+          </div>
+
+          <!-- Optimizer & FPS Uncap Content View -->
+          <div id="optimizer-content-view" class="hidden" style="padding: 10px 0;">
+            <div class="graffiti-header" style="margin-bottom: 24px;">
+              <h2 class="section-title" style="color: var(--accent); display: flex; align-items: center; gap: 8px;">
+                <span>⚡</span> Guía de Optimización y Desbloqueo de FPS
+              </h2>
+              <p class="section-subtitle">Aprende a eliminar limitadores de motor, quitar la sincronización vertical (VSync) e input lag al 100%.</p>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+              
+              <!-- CARD 1: MOTOR DEL JUEGO -->
+              <div style="background: rgba(13, 17, 23, 0.7); border: 1px solid var(--border); border-radius: var(--r-md); padding: 20px; box-shadow: var(--shadow-sm);">
+                <div style="font-size: 15px; font-weight: 700; color: var(--accent); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                  <span>🎮</span> 1. Desbloquear Limitadores del Motor del Juego (GoldSrc / CS 1.6)
+                </div>
+                <p style="font-size: 13px; color: var(--text-2); line-height: 1.6; margin-bottom: 14px;">
+                  El motor clásico de Half-Life y Counter-Strike 1.6 viene bloqueado de fábrica a <strong>100 FPS</strong>. Para aprovechar monitores de <strong>144Hz, 240Hz o 360Hz</strong> y tener la máxima fluidez, aplica estos comandos en tu consola o dentro de tu CFG:
+                </p>
+                <div style="background: rgba(0, 0, 0, 0.4); border: 1px dashed rgba(0, 255, 136, 0.25); border-radius: 8px; padding: 14px; font-family: var(--font-code); font-size: 12px; color: var(--text-1); line-height: 1.8;">
+                  • <strong style="color:var(--accent);">fps_override 1</strong> <span style="color:var(--text-3);">(Versiones Steam modernas: anula el bloqueo de 100 FPS)</span><br>
+                  • <strong style="color:var(--accent);">developer 1</strong> <span style="color:var(--text-3);">(Versiones clásicas y No-Steam: habilita superar los 100 FPS)</span><br>
+                  • <strong style="color:var(--accent);">fps_max 101 / 145 / 241 / 999</strong> <span style="color:var(--text-3);">(Ajusta según los Hz de tu monitor para evitar fluctuaciones)</span><br>
+                  • <strong style="color:var(--accent);">gl_vsync 0</strong> <span style="color:var(--text-3);">(Desactiva la sincronización vertical dentro del juego y quita todo el input lag)</span><br>
+                  • <strong style="color:var(--accent);">m_rawinput 1</strong> <span style="color:var(--text-3);">(Entrada directa del sensor del mouse, ignorando aceleraciones de Windows)</span>
+                </div>
+              </div>
+
+              <!-- CARD 2: PLACAS DE VIDEO -->
+              <div style="background: rgba(13, 17, 23, 0.7); border: 1px solid var(--border); border-radius: var(--r-md); padding: 20px; box-shadow: var(--shadow-sm);">
+                <div style="font-size: 15px; font-weight: 700; color: #60a5fa; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                  <span>🖥️</span> 2. Desactivar Sincronización Vertical (VSync) en la Placa de Video
+                </div>
+                <p style="font-size: 13px; color: var(--text-2); line-height: 1.6; margin-bottom: 14px;">
+                  Si VSync sigue activado en el panel de control de tu gráfica, los FPS quedarán trabados a 60 o 75 Hz y sentirás el mouse "pesado" o con retraso.
+                </p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px;">
+                  <!-- NVIDIA -->
+                  <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border); border-radius: 8px; padding: 14px;">
+                    <div style="font-weight: 700; color: #76b900; margin-bottom: 8px; font-size: 13px;">🟢 NVIDIA (Panel de Control)</div>
+                    <ol style="font-size: 12px; color: var(--text-2); line-height: 1.6; padding-left: 18px; margin: 0;">
+                      <li>Click derecho en el escritorio > <i>Panel de Control de NVIDIA</i>.</li>
+                      <li>Ir a <b>Controlar la configuración 3D</b> > pestaña <b>Configuración de Programa</b>.</li>
+                      <li>Seleccionar o agregar <code>hl.exe</code> (Half-Life / CS 1.6).</li>
+                      <li>Buscar <b>Sincronización vertical</b> y poner en <b>Desactivado</b>.</li>
+                      <li>En <b>Modo de control de energía</b> poner <b>Preferir rendimiento máximo</b>.</li>
+                    </ol>
+                  </div>
+
+                  <!-- AMD -->
+                  <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border); border-radius: 8px; padding: 14px;">
+                    <div style="font-weight: 700; color: #ed1c24; margin-bottom: 8px; font-size: 13px;">🔴 AMD (Radeon Software)</div>
+                    <ol style="font-size: 12px; color: var(--text-2); line-height: 1.6; padding-left: 18px; margin: 0;">
+                      <li>Abrir <i>AMD Software: Adrenalin Edition</i>.</li>
+                      <li>Ir a la pestaña <b>Juegos</b> > <b>Counter-Strike</b>.</li>
+                      <li>Buscar <b>Esperar actualización vertical</b> > <b>Siempre desactivado</b>.</li>
+                      <li>Desactivar <b>Radeon Chill</b> y activar <b>Radeon Anti-Lag</b>.</li>
+                    </ol>
+                  </div>
+
+                  <!-- INTEL -->
+                  <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border); border-radius: 8px; padding: 14px;">
+                    <div style="font-weight: 700; color: #0071c5; margin-bottom: 8px; font-size: 13px;">🔵 Intel HD / Iris Graphics</div>
+                    <ol style="font-size: 12px; color: var(--text-2); line-height: 1.6; padding-left: 18px; margin: 0;">
+                      <li>Abrir <i>Centro de Comando de Gráficos Intel</i>.</li>
+                      <li>Ir a <b>Juegos</b> > Elegir Counter-Strike.</li>
+                      <li>En configuración 3D, poner <b>Sincronización vertical: Desactivada</b>.</li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CARD 3: PARAMETROS DE LANZAMIENTO -->
+              <div style="background: rgba(13, 17, 23, 0.7); border: 1px solid var(--border); border-radius: var(--r-md); padding: 20px; box-shadow: var(--shadow-sm);">
+                <div style="font-size: 15px; font-weight: 700; color: #f59e0b; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
+                  <span>🚀</span> 3. Opciones de Lanzamiento Recomendadas (Steam / Acceso Directo)
+                </div>
+                <p style="font-size: 13px; color: var(--text-2); line-height: 1.6; margin-bottom: 12px;">
+                  En Steam (Click derecho en CS 1.6 > <i>Propiedades</i> > <i>Parámetros de lanzamiento</i>) o al final de la ruta del acceso directo de Windows, pega la siguiente línea:
+                </p>
+                <div style="background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 8px; padding: 12px 16px; font-family: var(--font-code); font-size: 13px; color: #fbbf24; word-break: break-all;">
+                  -noforcemaccel -noforcemparms -noforcemspd -nomouseaccel -freq 144 -refresh 144 -high -threads 4 -nod3d9ex
+                </div>
+                <div style="font-size: 11px; color: var(--text-3); margin-top: 8px;">
+                  💡 <i>Nota: Cambia el valor <code>144</code> por los Hz máximos reales soportados por tu monitor (ej: 60, 75, 144, 240).</i>
+                </div>
+              </div>
+
             </div>
           </div>
 

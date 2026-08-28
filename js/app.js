@@ -1305,7 +1305,7 @@ const APP = {
       });
     }
 
-    ['graffiti', 'wallpaper', 'sounds', 'hud', 'gif'].forEach(id => {
+    ['optimizer', 'graffiti', 'wallpaper', 'sounds', 'hud', 'gif'].forEach(id => {
       const btn = document.getElementById(`btn-collapse-${id}`);
       if (btn) {
         btn.addEventListener('click', () => {
@@ -1453,6 +1453,7 @@ const APP = {
     
     // Content Views
     const modulePanels = document.getElementById('module-panels');
+    const optimizerContentView = document.getElementById('optimizer-content-view');
     const graffitiContentView = document.getElementById('graffiti-content-view');
     const placeholderContentView = document.getElementById('placeholder-content-view');
     const soundsContentView = document.getElementById('sounds-content-view');
@@ -1468,11 +1469,25 @@ const APP = {
 
     // Reset default layout state
     if (mainWorkspace) mainWorkspace.classList.remove('preview-collapsed');
+    if (optimizerContentView) optimizerContentView.classList.add('hidden');
     if (soundsContentView) soundsContentView.classList.add('hidden');
     if (gifContentView) gifContentView.classList.add('hidden');
 
     if (toolId === 'modules') {
       if (modulePanels) modulePanels.classList.remove('hidden');
+      if (graffitiContentView) graffitiContentView.classList.add('hidden');
+      if (guiContentView) guiContentView.classList.add('hidden');
+      if (placeholderContentView) placeholderContentView.classList.add('hidden');
+      
+      if (cfgPreviewContent) cfgPreviewContent.classList.remove('hidden');
+      if (graffitiPreviewContent) graffitiPreviewContent.classList.add('hidden');
+      if (guiPreviewContent) guiPreviewContent.classList.add('hidden');
+      if (placeholderPreviewContent) placeholderPreviewContent.classList.add('hidden');
+      
+      this.updateInstallPath();
+    } else if (toolId === 'optimizer') {
+      if (modulePanels) modulePanels.classList.add('hidden');
+      if (optimizerContentView) optimizerContentView.classList.remove('hidden');
       if (graffitiContentView) graffitiContentView.classList.add('hidden');
       if (guiContentView) guiContentView.classList.add('hidden');
       if (placeholderContentView) placeholderContentView.classList.add('hidden');
