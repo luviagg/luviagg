@@ -2,1049 +2,188 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <script>
-    // Clean URL extensions and rewrite to root (except admin.html)
-    if (!window.location.pathname.includes('admin') && (window.location.pathname.endsWith('.html') || window.location.pathname.endsWith('index'))) {
-      const newPath = window.location.pathname.replace(/(\/index)?\.html$/, '/');
-      window.history.replaceState(null, '', newPath);
-    }
-  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CS 1.6 CFG Builder — Crea tu Config Perfecta</title>
-  <meta name="description" content="Constructor modular de archivos CFG para Counter-Strike 1.6 Steam y No-Steam. Personaliza cada tecla, cvar y comando con descripciones detalladas.">
-  <meta name="keywords" content="counter-strike 1.6, cfg, config, builder, steam, no-steam, keybinds, cvars">
-  <meta name="author" content="Luvia">
-  <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#00ff88">
-  <link rel="canonical" href="https://luviagg.github.io/">
-
-  <!-- Open Graph / Social Media -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://luviagg.github.io/">
-  <meta property="og:title" content="CS 1.6 CFG Builder — Crea tu Config Perfecta">
-  <meta property="og:description" content="Constructor modular de archivos CFG para Counter-Strike 1.6 Steam y No-Steam. Personalizá cada tecla, cvar y comando con descripciones detalladas.">
-  <meta property="og:image" content="https://luviagg.github.io/img/1.webp">
-  <meta property="og:locale" content="es_AR">
-  <meta property="og:site_name" content="CSCFGBuilder by Luvia">
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@luvia_gg">
-  <meta name="twitter:title" content="CS 1.6 CFG Builder — Crea tu Config Perfecta">
-  <meta name="twitter:description" content="Constructor modular de archivos CFG para Counter-Strike 1.6 Steam y No-Steam.">
-  <meta name="twitter:image" content="https://luviagg.github.io/img/1.webp">
-
+  <title>LuvIA | Infraestructura & Portafolio de Luvia GG</title>
+  <meta name="description" content="Sitio Oficial de Luvia GG. Portafolio Cyber-Premium, Redes Sociales y Proyectos Interactivos.">
+  <meta name="theme-color" content="#0a0a0a">
+  
+  <!-- Google Fonts Outfit & FontAwesome 6 CDN -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/webp" href="img/1.webp">
-
-  <!-- Google AdSense -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3295246390356947"
-     crossorigin="anonymous"></script>
 </head>
-<body>
+<body class="luvia-brand-body">
 
-  <!-- Animated Background Canvas -->
-  <canvas id="bg-canvas" aria-hidden="true"></canvas>
-
-  <!-- App Root -->
-  <div id="app">
-
-    <!-- ========== HEADER ========== -->
-    <header id="header">
-      <!-- Mobile hamburger -->
-      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Abrir menú de navegación" aria-expanded="false">
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-          <path d="M3 5h14M3 10h14M3 15h14"/>
-        </svg>
-      </button>
-      <div class="header-logo">
-        <div class="logo-icon">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 2L4 6V12C4 16.4 7.4 20.5 12 22C16.6 20.5 20 16.4 20 12V6L12 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-            <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
-        <div class="logo-text-wrap">
-          <span class="logo-title">CS<span class="accent">CFG</span>Builder</span>
-          <span class="logo-sub" id="logo-sub">Counter-Strike 1.6</span>
-        </div>
-      </div>
-
-      <div class="header-center">
-        <div class="game-toggle" id="game-toggle-container">
-          <button class="game-btn" data-game="cs15">
-            <span>💾</span> CS 1.5
-          </button>
-          <div class="game-btn-dropdown-wrap">
-            <button class="game-btn active" id="game-btn-cs16" data-game="cs16">
-              <span>🔫</span> CS 1.6
-            </button>
-            <div class="game-dropdown-menu" id="cs16-dropdown">
-              <a href="#" onclick="event.preventDefault(); APP.selectPlatformDropdown('cs16', 'steam')">🎮 Steam</a>
-              <a href="#" onclick="event.preventDefault(); APP.selectPlatformDropdown('cs16', 'nosteam')">💀 No-Steam</a>
-            </div>
-          </div>
-          <div class="game-btn-dropdown-wrap">
-            <button class="game-btn" id="game-btn-cscz" data-game="cscz">
-              <span>☣️</span> CS:CZ
-            </button>
-            <div class="game-dropdown-menu" id="cscz-dropdown">
-              <a href="#" onclick="event.preventDefault(); APP.selectPlatformDropdown('cscz', 'steam')">🎮 Steam</a>
-              <a href="#" onclick="event.preventDefault(); APP.selectPlatformDropdown('cscz', 'nosteam')">💀 No-Steam</a>
-            </div>
-          </div>
-          <button class="game-btn" data-game="css" id="game-btn-css">
-            <span>🎯</span> CS:S
-          </button>
-          <button class="game-btn" data-game="cs2" id="game-btn-cs2">
-            <span>🔥</span> CS2
-          </button>
-        </div>
-      </div>
-
-      <div class="header-right">
-        <!-- Controles de Diseño Modular (Skins/IDE) -->
-        <div class="layout-controls">
-          <button class="layout-btn" id="btn-toggle-orientation" onclick="APP.toggleLayoutOrientation()" title="Cambiar Orientación (Columnas / Filas)">
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="15" height="15" rx="1.5"/><path d="M10 2.5v15"/></svg>
-          </button>
-          <button class="layout-btn" onclick="APP.swapLayout()" title="Intercambiar columnas (Izquierda/Derecha o Arriba/Abajo)">
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5L17.5 6l-3.5 3.5M2.5 14L6 17.5l-3.5 3.5M17.5 6H2.5M2.5 14h15"/></svg>
-          </button>
-          <button class="layout-btn" id="btn-toggle-options" onclick="APP.toggleOptionsPanel()" title="Ocultar/Mostrar Panel de Opciones">
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="15" height="15" rx="1.5"/><path d="M7.5 2.5v15"/></svg>
-          </button>
-          <button class="layout-btn" id="btn-toggle-preview" onclick="APP.togglePreviewPanel()" title="Ocultar/Mostrar Vista Previa">
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="15" height="15" rx="1.5"/><path d="M12.5 2.5v15"/></svg>
-          </button>
-        </div>
-
-      </div>
-    </header>
-
-    <!-- ========== MAIN LAYOUT ========== -->
-    <div class="app-body">
-
-      <!-- SIDEBAR: Module Navigation -->
-      <nav id="sidebar">
-        <!-- Default Sidebar View -->
-        <div id="sidebar-default-view">
-          <div class="sidebar-collapse-wrap" style="margin-bottom: 6px;">
-            <button class="sidebar-collapse-btn btn-optimizer-pulse" id="btn-collapse-optimizer" title="Ver Guía de Optimización y Desbloqueo de FPS">
-              <span>⚡ Optimizar FPS / VSync</span>
-            </button>
-          </div>
-
-          <div class="sidebar-collapse-wrap">
-            <button class="sidebar-collapse-btn open" id="btn-collapse-modules" title="Colapsar/Expandir CREAR CFG">
-              <span>📝 CREAR CFG</span>
-              <span class="collapse-icon">▼</span>
-            </button>
-            <div class="sidebar-collapse-content open" id="sidebar-modules-content">
-              <ul class="module-nav" id="module-nav">
-                <!-- Rendered by JS -->
-              </ul>
-            </div>
-          </div>
-          
-
-          <div class="sidebar-collapse-wrap">
-            <button class="sidebar-collapse-btn" id="btn-collapse-graffiti" title="Ver Grafiti">
-              <span>🎨 Grafiti</span>
-            </button>
-          </div>
-
-          <div class="sidebar-collapse-wrap">
-            <button class="sidebar-collapse-btn" id="btn-collapse-wallpaper" title="Ver GUI">
-              <span>🖼️ GUI</span>
-            </button>
-          </div>
-
-          <div class="sidebar-collapse-wrap">
-            <button class="sidebar-collapse-btn" id="btn-collapse-sounds" title="Ver Sounds">
-              <span>🔊 Sounds</span>
-            </button>
-          </div>
-
-          <div class="sidebar-collapse-wrap">
-            <button class="sidebar-collapse-btn" id="btn-collapse-gif" title="Ver Generador GIF">
-              <span>👾 GIF Maker</span>
-            </button>
-          </div>
-
-          <div class="sidebar-collapse-wrap">
-            <button class="sidebar-collapse-btn" id="btn-collapse-hud" title="Ver HUB">
-              <span>📺 HUB</span>
-            </button>
-          </div>
-          
-          <div class="sidebar-section-label" style="margin-top:20px;">Mis Presets</div>
-          <div class="user-presets-wrap">
-            <div class="user-preset-actions">
-              <input type="text" id="new-preset-name" class="preset-name-input" placeholder="Nombre..." title="Escribe un nombre para guardar">
-              <button id="btn-save-preset" class="preset-save-btn" title="Guardar estado actual">💾 Guardar</button>
-            </div>
-            <ul class="user-presets-list" id="user-presets-list">
-              <!-- Rendered by JS -->
-            </ul>
-          </div>
-
-          <div style="padding: 16px 8px 0 8px;">
-            <div class="sidebar-tip">
-              <span class="tip-icon">💡</span>
-              <span>Cada módulo puede activarse o desactivarse por separado en tu CFG.</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Networks & Projects Sidebar View -->
-        <div id="sidebar-networks-view" class="hidden">
-          <button id="btn-back-to-builder" class="back-builder-btn" style="margin-bottom: 12px;">
-            <span>⬅️</span> Volver al Constructor
-          </button>
-          
-          <!-- Mini Perfil Luvia -->
-          <div class="luvia-profile" id="luvia-profile-card" style="position: relative; width: 100%; height: 170px; border-radius: 12px; overflow: hidden; margin-bottom: 16px; border: 1px solid rgba(255, 68, 102, 0.4); box-shadow: 0 4px 16px rgba(255, 68, 102, 0.2);">
-            <img src="img/1.webp" alt="Luvia Avatar" style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;">
-          </div>
-
-          <!-- Selector de Temas / Skins -->
-          <div class="theme-selector-wrap" style="margin-bottom: 20px; padding: 0 4px;">
-            <div class="sidebar-section-label neon-cyan-text" style="margin-bottom: 6px;">Personalizar Tema</div>
-            <select id="theme-select" class="cfg-select" style="width: 100%; cursor: pointer;" onchange="APP.setTheme(this.value)">
-              <option value="default">🟢 Original Green (Default)</option>
-              <option value="luvia-cyberpunk">💖 Luvia Cyberpunk</option>
-              <option value="luvia-light">☀️ Luvia Light (Claro)</option>
-              <option value="deep-ocean">🌊 Deep Ocean</option>
-              <option value="sweet-candy">🍬 Sweet Candy</option>
-              <option value="matrix-code">📟 Matrix Code</option>
-            </select>
-          </div>
-          
-          <div id="social-networks-dynamic-section">
-            <div class="sidebar-section-label neon-pink-text">Redes Sociales</div>
-            <ul class="neon-list" style="margin-bottom: 20px;">
-              <li><a href="https://www.tiktok.com/@luvia.gg" target="_blank" rel="noopener noreferrer"><span>📱</span> TikTok</a></li>
-              <li><a href="https://www.instagram.com/luvia.gg" target="_blank" rel="noopener noreferrer"><span>📸</span> Instagram</a></li>
-              <li><a href="https://www.facebook.com/LuviaFace/" target="_blank" rel="noopener noreferrer"><span>👥</span> Facebook</a></li>
-              <li><a href="https://x.com/luvia_gg" target="_blank" rel="noopener noreferrer"><span>🐦</span> X (Twitter)</a></li>
-              <li><a href="https://discord.gg/Luviagg" target="_blank" rel="noopener noreferrer"><span>💬</span> Discord (Luviagg)</a></li>
-            </ul>
-
-            <div class="sidebar-section-label neon-cyan-text">Proyectos</div>
-            <ul class="neon-list" style="margin-bottom: 20px;">
-              <li><a href="#" onclick="event.preventDefault(); APP.toggleSidebarView('default')"><span>🛠️</span> CSCFGBuilder</a></li>
-            </ul>
-            <ul class="neon-list" style="margin-bottom: 20px;">
-              <li><a href="#" id="btn-show-disclaimer" onclick="event.preventDefault();"><span>⚖️</span> Términos</a></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="sidebar-footer">
-          <div class="neon-copyright" id="neon-copyright-btn" style="cursor:pointer;" title="Ver Redes y Proyectos">
-            <span class="neon-title">LUVIA <span id="current-year">2026</span></span>
-            <span class="neon-subtitle">All Rights Reserved ®</span>
-            <span class="neon-location">Hurlingham - Buenos Aires<br>Argentina</span>
-            <div class="neon-glow-line"></div>
-          </div>
-        </div>
-      </nav>
-
-      <!-- MAIN WORKSPACE: Resizable, Collapsible & Swappable Workspace -->
-      <div class="main-workspace" id="main-workspace">
-        <!-- CENTER: Module Panels -->
-        <main id="content-area">
-          <!-- CFG Builder Content View -->
-          <div id="module-panels">
-            <!-- Rendered by JS -->
-          </div>
-          
-          <!-- Graffiti Tool Content View -->
-          <div id="graffiti-content-view" class="hidden">
-            <div class="graffiti-header">
-              <h2 class="section-title">Generador de Grafiti</h2>
-              <p class="section-subtitle">Convierte cualquier imagen en un spray personalizado en tiempo real.</p>
-            </div>
-            
-            <div class="graffiti-body">
-              <div id="graffiti-converter-body">
-                <div class="graffiti-options-row">
-                <div class="checkbox-option-wrap" style="margin-bottom: 16px;">
-                  <label class="checkbox-label" style="cursor:pointer; display:flex; align-items:center; gap:8px;">
-                    <input type="checkbox" id="point-resample" class="cfg-checkbox">
-                    <span class="custom-checkbox"></span>
-                    <div>
-                      <div class="checkbox-text-main" style="font-weight:700; color:var(--text-1); font-size:12px;">Muestreo por Puntos (Pixel Art)</div>
-                      <div class="checkbox-desc" style="font-size:10px; color:var(--text-3);">Mantiene los bordes nítidos de imágenes pixel-art. No usar para fotos.</div>
-                    </div>
-                  </label>
-                </div>
-              </div>
-              
-              <div class="drag-drop-area" id="spray-drop-area">
-                <div class="drag-drop-icon">🎨</div>
-                <div class="drag-drop-text">Arrastra y soltá una imagen aquí o <span class="browse-link">buscala en tu PC</span></div>
-                <div class="drag-drop-sub">Soporta PNG, JPG, WEBP, GIF, BMP (Se redimensionará al tamaño óptimo automáticamente)</div>
-                <input type="file" id="spray-file-input" accept="image/*" class="hidden">
-              </div>
-              
-              <div class="conversion-status-box hidden" id="conversion-status">
-                <span id="conversion-status-icon">✓</span>
-                <span id="conversion-status-text">Archivo listo para descargar</span>
-              </div>
-              
-              <div class="graffiti-download-btn-wrap" style="margin-top: 20px;">
-                <button id="btn-download-wad" class="btn-primary" disabled style="width:100%; justify-content:center;">
-                  💾 Descargar tempdecal.wad
-                </button>
-              </div>
-
-              <!-- GUIAS Y TUTORIALES -->
-              <div class="graffiti-info-section" style="margin-top: 32px; border-top: 1px solid var(--border); padding-top: 24px;">
-                <h3 style="font-size: 14px; font-weight: 700; color: var(--text-1); margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
-                  <span>💡</span> Guía, Límites y Tutoriales
-                </h3>
-                
-                <div class="graffiti-info-grid" style="display: grid; grid-template-columns: 1fr; gap: 16px;">
-                  <!-- Card 1: Limits -->
-                  <div class="info-card" style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border); border-radius: 8px; padding: 16px;">
-                    <h4 style="font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
-                      <span>⚠️</span> Límites del Motor GoldSrc (HL / Sven / CS 1.6)
-                    </h4>
-                    <p style="font-size: 11px; color: var(--text-2); line-height: 1.5; margin: 0;">
-                      El motor gráfico tiene un límite estricto de <strong>12,288 píxeles en total</strong> para grafitis customizados. Además, tanto el ancho como el alto <strong>deben ser múltiplos de 16</strong>. Nuestra herramienta reduce la escala y ajusta el tamaño automáticamente de forma inteligente.
-                    </p>
-                  </div>
-
-                  <!-- Card 2: Optimal resolutions -->
-                  <div class="info-card" style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border); border-radius: 8px; padding: 16px;">
-                    <h4 style="font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
-                      <span>📐</span> Resoluciones Recomendadas (Proporción 1:1 y 4:3)
-                    </h4>
-                    <p style="font-size: 11px; color: var(--text-2); line-height: 1.5; margin-bottom: 8px;">
-                      Para evitar estiramientos o distorsiones visuales en el juego, te recomendamos subir imágenes cuadradas o con proporciones estándar y usar resoluciones como:
-                    </p>
-                    <div style="display: flex; flex-wrap: wrap; gap: 6px;">
-                      <span class="badge" style="font-size: 10px; padding: 2px 8px; border-radius: 4px; background: rgba(0, 255, 136, 0.1); border: 1px solid rgba(0, 255, 136, 0.2); color: var(--accent);">96x96 (1:1 - Óptimo)</span>
-                      <span class="badge" style="font-size: 10px; padding: 2px 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: var(--text-2);">112x96 (Slightly wide)</span>
-                      <span class="badge" style="font-size: 10px; padding: 2px 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: var(--text-2);">128x96 (Max ancho)</span>
-                      <span class="badge" style="font-size: 10px; padding: 2px 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: var(--text-2);">64x64 (Crispy Pixel-Art)</span>
-                    </div>
-                  </div>
-
-                  <!-- Card 3: Step-by-Step Installation Tutorial -->
-                  <div class="info-card" style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border); border-radius: 8px; padding: 16px;">
-                    <h4 style="font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 12px; display: flex; align-items: center; gap: 6px;">
-                      <span>📖</span> Tutorial: Cómo Instalar tu Spray en 4 Pasos
-                    </h4>
-                    <ol style="font-size: 11px; color: var(--text-2); line-height: 1.6; padding-left: 18px; margin: 0;">
-                      <li style="margin-bottom: 6px;">Subí tu imagen (preferentemente un <strong>PNG con fondo transparente</strong> para mejores resultados).</li>
-                      <li style="margin-bottom: 6px;">Presioná el botón de descarga para obtener tu archivo <code>tempdecal.wad</code>.</li>
-                      <li style="margin-bottom: 6px;">Pegá el archivo en la carpeta del juego activo (ver ruta exacta en el panel lateral derecho).</li>
-                      <li style="margin-bottom: 0;"><strong>¡Paso Clave!</strong> Hace click derecho sobre el archivo <code>tempdecal.wad</code> en Windows, selecciona <strong>Propiedades</strong>, activa la casilla de <strong>Solo Lectura (Read-Only)</strong> y dale a Aplicar. Esto evita que el juego lo reemplace por el spray por defecto al entrar.</li>
-                    </ol>
-                  </div>
-
-                  <!-- Card 4: Troubleshooting VirtualStore (Windows 10/11) -->
-                  <div class="info-card" style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border); border-radius: 8px; padding: 16px;">
-                    <h4 style="font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 12px; display: flex; align-items: center; gap: 6px;">
-                      <span>🛠️</span> ¿No cambia el grafiti en CS 1.6? (Windows 10/11)
-                    </h4>
-                    <p style="font-size: 11px; color: var(--text-2); line-height: 1.5; margin-bottom: 8px;">
-                      Si reemplazás el archivo pero el juego te sigue mostrando el spray viejo, Windows está usando una copia oculta en la carpeta de seguridad <strong>VirtualStore</strong>. Pasos para solucionarlo:
-                    </p>
-                    <ol style="font-size: 11px; color: var(--text-2); line-height: 1.6; padding-left: 18px; margin: 0;">
-                      <li style="margin-bottom: 6px;">Presioná <code>Windows + R</code>, escribí <code>%localappdata%\VirtualStore</code> y dale a Enter.</li>
-                      <li style="margin-bottom: 6px;">Navegá hasta: <code>Program Files (x86)\Counter-Strike 1.6\cstrike</code> (o la ruta de tu juego dentro de VirtualStore).</li>
-                      <li style="margin-bottom: 6px;">Borrá el archivo <code>custom.hpk</code> y cualquier <code>tempdecal.wad</code> o <code>pdecal.wad</code> viejo que encuentres ahí.</li>
-                      <li style="margin-bottom: 0;">Pegá tu nuevo <code>tempdecal.wad</code> en esa carpeta, hacé click derecho $\rightarrow$ <strong>Propiedades</strong>, activá <strong>Solo Lectura</strong> y dale a Aceptar.</li>
-                    </ol>
-                  </div>
-                </div>
-              </div>
-              
-              </div> <!-- /graffiti-converter-body -->
-
-              <!-- CS2 / CS:GO Graffiti Guide Body -->
-              <div id="graffiti-cs2-info-body" class="hidden">
-                <div style="background: rgba(255, 75, 75, 0.05); border: 1px solid rgba(255, 75, 75, 0.2); border-radius: 8px; padding: 16px; margin-bottom: 24px; display: flex; gap: 12px; align-items: flex-start;">
-                  <span style="font-size: 24px; line-height: 1;">⚠️</span>
-                  <div>
-                    <h4 style="font-size: 13px; font-weight: 700; color: #ff4b4b; margin-bottom: 4px;">CS2 / CS:GO no admite sprays libres</h4>
-                    <p style="font-size: 11px; color: var(--text-2); line-height: 1.5; margin: 0;">
-                      Desde la actualización de 2016, Valve bloqueó la carga local de imágenes en CS:GO/CS2. En este juego los grafitis son <strong>consumibles (cargos de 50 usos)</strong> que se compran en el mercado o caen como drops.
-                    </p>
-                  </div>
-                </div>
-
-                <h3 style="font-size: 14px; font-weight: 700; color: var(--text-1); margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
-                  <span>🎨</span> ¿Cómo crear un Grafiti Oficial para la Steam Workshop?
-                </h3>
-
-                <div class="graffiti-info-grid" style="display: grid; grid-template-columns: 1fr; gap: 16px;">
-                  <!-- Paso 1: Diseño -->
-                  <div class="info-card" style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border); border-radius: 8px; padding: 16px;">
-                    <h4 style="font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
-                      <span>1️⃣</span> 1. Diseño Artístico
-                    </h4>
-                    <p style="font-size: 11px; color: var(--text-2); line-height: 1.5; margin: 0;">
-                      Crea tu ilustración en Photoshop o Illustrator en una mesa de trabajo cuadrada (ej: <code>512x512</code> o <code>1024x1024</code> px). Es obligatorio usar un fondo transparente y guardar en formato <strong>PNG de 32-bits</strong> (con canal Alpha).
-                    </p>
-                  </div>
-
-                  <!-- Paso 2: Conversión -->
-                  <div class="info-card" style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border); border-radius: 8px; padding: 16px;">
-                    <h4 style="font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
-                      <span>2️⃣</span> 2. Convertir a Formato VTF/VMT
-                    </h4>
-                    <p style="font-size: 11px; color: var(--text-2); line-height: 1.5; margin-bottom: 10px;">
-                      Valve utiliza sus propios formatos de texturas. Necesitas convertir tu PNG a <strong>VTF (Valve Texture Format)</strong> y crear un archivo de definición material <strong>VMT (Valve Material Type)</strong> para configurar el brillo y el relieve.
-                    </p>
-                    <div style="display: flex; gap: 10px;">
-                      <a href="https://valvedev.info/tools/vtfedit/" target="_blank" class="browse-link" style="font-size: 10px; font-weight: 700; text-decoration: underline; color: var(--accent);">Descargar VTFEdit (Windows)</a>
-                    </div>
-                  </div>
-
-                  <!-- Paso 3: Tipos de grafiti -->
-                  <div class="info-card" style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border); border-radius: 8px; padding: 16px;">
-                    <h4 style="font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
-                      <span>3️⃣</span> 3. Seleccionar el Estilo
-                    </h4>
-                    <p style="font-size: 11px; color: var(--text-2); line-height: 1.5; margin-bottom: 8px;">
-                      La Workshop te pedirá clasificar tu grafiti en uno de los tres estilos oficiales:
-                    </p>
-                    <ul style="font-size: 11px; color: var(--text-2); line-height: 1.6; padding-left: 18px; margin: 0;">
-                      <li><strong>Monocromático</strong>: Un único color plano con desgaste de superficie.</li>
-                      <li><strong>Multicolor</strong>: Múltiples colores predefinidos sin brillos.</li>
-                      <li><strong>Sellado (Tinted)</strong>: Estilo calcomanía con mapa de normales (relieve 3D) y brillo plástico.</li>
-                    </ul>
-                  </div>
-
-                  <!-- Paso 4: Publicar -->
-                  <div class="info-card" style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border); border-radius: 8px; padding: 16px;">
-                    <h4 style="font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
-                      <span>4️⃣</span> 4. Publicar y Ganar Dinero
-                    </h4>
-                    <p style="font-size: 11px; color: var(--text-2); line-height: 1.5; margin-bottom: 10px;">
-                      Abre CS2, ve a la consola, ejecuta la herramienta de la Workshop, carga tus archivos VTF/VMT y envíalo. Si los usuarios votan de forma positiva tu diseño y Valve lo selecciona, aparecerá oficialmente en el juego y recibirás regalías por sus ventas.
-                    </p>
-                    <div style="display: flex; gap: 12px;">
-                      <a href="https://partner.steamgames.com/doc/sdk/upload/counterstrike2" target="_blank" class="browse-link" style="font-size: 10px; font-weight: 700; text-decoration: underline; color: var(--accent);">Documentación de Workshop CS2</a>
-                      <a href="https://steamcommunity.com/workshop/browse/?appid=730" target="_blank" class="browse-link" style="font-size: 10px; font-weight: 700; text-decoration: underline; color: var(--accent);">Ver Workshop de CS2</a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-              
-
-          <!-- GUI Tool Content View -->
-          <div id="gui-content-view" class="hidden">
-            <div class="graffiti-header">
-              <h2 class="section-title">Personalización del Menú (GUI)</h2>
-              <p class="section-subtitle">Ajustá los colores del menú y cargá tu propio fondo de pantalla para hacerlos combinar.</p>
-            </div>
-            
-            <div class="graffiti-body">
-              <!-- Warning for non-GoldSrc games -->
-              <div id="gui-game-warning" style="background: rgba(255, 179, 0, 0.05); border: 1px solid rgba(255, 179, 0, 0.2); border-radius: 8px; padding: 12px; margin-bottom: 20px; display: flex; gap: 10px; align-items: center; font-size: 11px; color: #ffb300;">
-                <span>⚠️</span>
-                <span>Nota: Esta personalización está optimizada para juegos de motor GoldSrc (CS 1.6, Condition Zero, Half-Life).</span>
-              </div>
-
-
-
-              <!-- Color Palette Editor -->
-              <h3 style="font-size: 14px; font-weight: 700; color: var(--text-1); margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
-                <span>🎨</span> Paleta de Colores del Menú (TrackerScheme.res)
-              </h3>
-              
-              <div class="gui-color-grid">
-                <div class="gui-color-picker-wrap">
-                  <span class="gui-color-label">Color de Acento</span>
-                  <input type="color" id="gui-color-accent" class="gui-color-picker" value="#00ff88">
-                </div>
-                <div class="gui-color-picker-wrap">
-                  <span class="gui-color-label">Fondo de Ventana</span>
-                  <input type="color" id="gui-color-window" class="gui-color-picker" value="#282020">
-                </div>
-                <div class="gui-color-picker-wrap">
-                  <span class="gui-color-label">Color de Texto</span>
-                  <input type="color" id="gui-color-text" class="gui-color-picker" value="#ffffff">
-                </div>
-              </div>
-
-              <div style="margin-bottom: 32px;">
-                <button id="btn-download-scheme" class="btn-primary" style="width: 100%; justify-content: center;">
-                  💾 Descargar TrackerScheme.res
-                </button>
-              </div>
-
-              <!-- Wallpaper Slicer -->
-              <h3 style="font-size: 14px; font-weight: 700; color: var(--text-1); margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
-                <span>🖼️</span> Fondo del Menú Principal (Mosaico TGA)
-              </h3>
-              
-              <div class="drag-drop-area" id="gui-drop-area">
-                <div class="drag-drop-icon">📷</div>
-                <div class="drag-drop-text">Arrastra tu fondo de pantalla aquí o <span class="browse-link">buscala en tu PC</span></div>
-                <div class="drag-drop-sub">Se cortará automáticamente en 12 piezas de 256x256 px en formato TGA.</div>
-                <input type="file" id="gui-file-input" accept="image/*" class="hidden">
-              </div>
-
-              <div class="conversion-status-box hidden" id="gui-conversion-status" style="margin-top: 16px;">
-                <span id="gui-conversion-status-icon">✓</span>
-                <span id="gui-conversion-status-text">Fondo listo para procesar</span>
-              </div>
-
-              <div style="margin-top: 20px;">
-                <button id="btn-download-tgas" class="btn-secondary" disabled style="width: 100%; justify-content: center;">
-                  📦 Descargar Fondo Slicado (ZIP)
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Other Tools Placeholder Content View -->
-          <div id="placeholder-content-view" class="hidden">
-            <div class="placeholder-tool-wrap">
-              <div class="placeholder-tool-icon" id="placeholder-icon">📺</div>
-              <h2 class="section-title" id="placeholder-title">HUB Customizer</h2>
-              <p class="section-subtitle">Esta herramienta estará disponible próximamente.</p>
-              <div class="placeholder-tool-desc" id="placeholder-desc">
-                Permitirá personalizar completamente la interfaz, visor de vida, radar y tabla de puntuación para el juego seleccionado.
-              </div>
-            </div>
-          </div>
-
-          <!-- Optimizer & FPS Uncap Content View -->
-          <div id="optimizer-content-view" class="hidden" style="padding: 10px 0;">
-            <div class="graffiti-header" style="margin-bottom: 20px;">
-              <h2 class="section-title" style="color: var(--accent); display: flex; align-items: center; gap: 8px;">
-                <span>⚡</span> Guía de Optimización y Desbloqueo de FPS
-              </h2>
-              <p class="section-subtitle">Aprende a eliminar limitadores de motor, quitar la sincronización vertical (VSync) e input lag al 100%.</p>
-            </div>
-
-            <!-- CARTEL DESTACADO MUY RECOMENDADO -->
-            <div style="background: linear-gradient(135deg, rgba(0, 255, 136, 0.14), rgba(0, 204, 255, 0.08)); border: 1px solid rgba(0, 255, 136, 0.4); border-radius: var(--r-md); padding: 16px 20px; margin-bottom: 20px; box-shadow: 0 0 20px rgba(0, 255, 136, 0.15); display: flex; gap: 14px; align-items: flex-start;">
-              <div style="font-size: 28px; line-height: 1; filter: drop-shadow(0 0 8px rgba(0,255,136,0.5));">⭐</div>
-              <div>
-                <div style="font-size: 15px; font-weight: 700; color: var(--accent); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px;">
-                  ¡Paso Obligatorio para Jugadores Competitivos!
-                </div>
-                <div style="font-size: 12.5px; color: var(--text-1); line-height: 1.55;">
-                  Es <strong>muy recomendado</strong> realizar estas configuraciones tanto en Counter-Strike como <strong>para cualquier otro juego competitivo o shooter</strong> (CS2, Valorant, Apex, TF2, etc.). Al desactivar la sincronización vertical en los controladores de tu tarjeta gráfica y en el motor del juego, eliminas por completo el retraso del mouse (input lag), ganás respuesta instantánea en cada disparo y aprovechás el 100% de la tasa de refresco real de tu monitor.
-                </div>
-              </div>
-            </div>
-
-            <div style="display: flex; flex-direction: column; gap: 20px;">
-              
-              <!-- CARD 1: MOTOR DEL JUEGO -->
-              <div style="background: rgba(13, 17, 23, 0.7); border: 1px solid var(--border); border-radius: var(--r-md); padding: 20px; box-shadow: var(--shadow-sm);">
-                <div style="font-size: 15px; font-weight: 700; color: var(--accent); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
-                  <span>🎮</span> 1. Desbloquear Limitadores del Motor del Juego (GoldSrc / CS 1.6)
-                </div>
-                <p style="font-size: 13px; color: var(--text-2); line-height: 1.6; margin-bottom: 14px;">
-                  El motor clásico de Half-Life y Counter-Strike 1.6 viene bloqueado de fábrica a <strong>100 FPS</strong>. Para aprovechar monitores de <strong>144Hz, 240Hz o 360Hz</strong> y tener la máxima fluidez, aplica estos comandos en tu consola o dentro de tu CFG:
-                </p>
-                <div style="background: rgba(0, 0, 0, 0.4); border: 1px dashed rgba(0, 255, 136, 0.25); border-radius: 8px; padding: 14px; font-family: var(--font-code); font-size: 12px; color: var(--text-1); line-height: 1.8;">
-                  • <strong style="color:var(--accent);">fps_override 1</strong> <span style="color:var(--text-3);">(Versiones Steam modernas: anula el bloqueo de 100 FPS)</span><br>
-                  • <strong style="color:var(--accent);">developer 1</strong> <span style="color:var(--text-3);">(Versiones clásicas y No-Steam: habilita superar los 100 FPS)</span><br>
-                  • <strong style="color:var(--accent);">fps_max 101 / 145 / 241 / 999</strong> <span style="color:var(--text-3);">(Ajusta según los Hz de tu monitor para evitar fluctuaciones)</span><br>
-                  • <strong style="color:var(--accent);">gl_vsync 0</strong> <span style="color:var(--text-3);">(Desactiva la sincronización vertical dentro del juego y quita todo el input lag)</span><br>
-                  • <strong style="color:var(--accent);">m_rawinput 1</strong> <span style="color:var(--text-3);">(Entrada directa del sensor del mouse, ignorando aceleraciones de Windows)</span>
-                </div>
-              </div>
-
-              <!-- CARD 2: PLACAS DE VIDEO -->
-              <div style="background: rgba(13, 17, 23, 0.7); border: 1px solid var(--border); border-radius: var(--r-md); padding: 20px; box-shadow: var(--shadow-sm);">
-                <div style="font-size: 15px; font-weight: 700; color: #60a5fa; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
-                  <span>🖥️</span> 2. Desactivar Sincronización Vertical (VSync) en la Placa de Video
-                </div>
-                <p style="font-size: 13px; color: var(--text-2); line-height: 1.6; margin-bottom: 14px;">
-                  Si VSync sigue activado en el panel de control de tu gráfica, los FPS quedarán trabados a 60 o 75 Hz y sentirás el mouse "pesado" o con retraso.
-                </p>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px;">
-                  <!-- NVIDIA -->
-                  <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border); border-radius: 8px; padding: 14px;">
-                    <div style="font-weight: 700; color: #76b900; margin-bottom: 8px; font-size: 13px;">🟢 NVIDIA (Panel de Control)</div>
-                    <ol style="font-size: 12px; color: var(--text-2); line-height: 1.6; padding-left: 18px; margin: 0;">
-                      <li>Click derecho en el escritorio > <i>Panel de Control de NVIDIA</i>.</li>
-                      <li>Ir a <b>Controlar la configuración 3D</b> > pestaña <b>Configuración de Programa</b>.</li>
-                      <li>Seleccionar o agregar <code>hl.exe</code> (Half-Life / CS 1.6).</li>
-                      <li>Buscar <b>Sincronización vertical</b> y poner en <b>Desactivado</b>.</li>
-                      <li>En <b>Modo de control de energía</b> poner <b>Preferir rendimiento máximo</b>.</li>
-                    </ol>
-                  </div>
-
-                  <!-- AMD -->
-                  <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border); border-radius: 8px; padding: 14px;">
-                    <div style="font-weight: 700; color: #ed1c24; margin-bottom: 8px; font-size: 13px;">🔴 AMD (Radeon Software)</div>
-                    <ol style="font-size: 12px; color: var(--text-2); line-height: 1.6; padding-left: 18px; margin: 0;">
-                      <li>Abrir <i>AMD Software: Adrenalin Edition</i>.</li>
-                      <li>Ir a la pestaña <b>Juegos</b> > <b>Counter-Strike</b>.</li>
-                      <li>Buscar <b>Esperar actualización vertical</b> > <b>Siempre desactivado</b>.</li>
-                      <li>Desactivar <b>Radeon Chill</b> y activar <b>Radeon Anti-Lag</b>.</li>
-                    </ol>
-                  </div>
-
-                  <!-- INTEL -->
-                  <div style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border); border-radius: 8px; padding: 14px;">
-                    <div style="font-weight: 700; color: #0071c5; margin-bottom: 8px; font-size: 13px;">🔵 Intel HD / Iris Graphics</div>
-                    <ol style="font-size: 12px; color: var(--text-2); line-height: 1.6; padding-left: 18px; margin: 0;">
-                      <li>Abrir <i>Centro de Comando de Gráficos Intel</i>.</li>
-                      <li>Ir a <b>Juegos</b> > Elegir Counter-Strike.</li>
-                      <li>En configuración 3D, poner <b>Sincronización vertical: Desactivada</b>.</li>
-                    </ol>
-                  </div>
-                </div>
-              </div>
-
-              <!-- CARD 3: PARAMETROS DE LANZAMIENTO -->
-              <div style="background: rgba(13, 17, 23, 0.7); border: 1px solid var(--border); border-radius: var(--r-md); padding: 20px; box-shadow: var(--shadow-sm);">
-                <div style="font-size: 15px; font-weight: 700; color: #f59e0b; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
-                  <span>🚀</span> 3. Opciones de Lanzamiento Recomendadas (Steam / Acceso Directo)
-                </div>
-                <p style="font-size: 13px; color: var(--text-2); line-height: 1.6; margin-bottom: 12px;">
-                  En Steam (Click derecho en CS 1.6 > <i>Propiedades</i> > <i>Parámetros de lanzamiento</i>) o al final de la ruta del acceso directo de Windows, pega la siguiente línea:
-                </p>
-                <div style="background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 8px; padding: 12px 16px; font-family: var(--font-code); font-size: 13px; color: #fbbf24; word-break: break-all;">
-                  -noforcemaccel -noforcemparms -noforcemspd -nomouseaccel -freq 144 -refresh 144 -high -threads 4 -nod3d9ex
-                </div>
-                <div style="font-size: 11px; color: var(--text-3); margin-top: 8px;">
-                  💡 <i>Nota: Cambia el valor <code>144</code> por los Hz máximos reales soportados por tu monitor (ej: 60, 75, 144, 240).</i>
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-          <!-- Sounds Tool Content View (Loads the self-contained trimmer iframe) -->
-          <div id="sounds-content-view" class="hidden" style="width: 100%; height: 100%;">
-            <iframe src="tools/audio-trimmer/index.html" style="width: 100%; height: 100%; border: none; display: block;" id="sounds-iframe"></iframe>
-          </div>
-
-          <!-- GIF Maker Tool Content View (Loads the self-contained gifshot iframe) -->
-          <div id="gif-content-view" class="hidden" style="width: 100%; height: 100%;">
-            <iframe src="tools/gif-generator/index.html" style="width: 100%; height: 100%; border: none; display: block;" id="gif-iframe"></iframe>
-          </div>
-        </main>
-
-        <!-- Drag Splitter Handle -->
-        <div class="layout-splitter" id="layout-splitter">
-          <div class="splitter-line"></div>
-        </div>
-
-        <!-- RIGHT: CFG Preview Panel -->
-        <aside id="preview-panel">
-          <!-- CFG Preview Container -->
-          <div id="cfg-preview-content">
-            <div class="preview-header">
-              <div class="preview-title">
-                <svg viewBox="0 0 20 20" fill="none"><path d="M4 4h12v12H4V4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 8h6M7 11h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-                Vista Previa del CFG
-              </div>
-              <div class="preview-meta">
-                <div class="filename-input-wrap">
-                  <input type="text" id="filename-input" class="filename-input" value="config" title="Escribí el nombre del archivo aquí">
-                  <span class="file-ext">.cfg</span>
-                </div>
-                <span id="stat-lines" class="badge">0 líneas</span>
-              </div>
-            </div>
-
-            <div class="preview-presets-bar" style="padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px; background: rgba(0, 0, 0, 0.15);">
-              <span style="font-size: 11px; font-weight: 700; color: var(--text-2); white-space: nowrap;">⚡ Cargar Preset:</span>
-              <select id="preset-select" class="preset-select" style="flex: 1; max-width: 180px; padding: 4px 8px; font-size: 11px; height: auto;">
-                <option value="">— Seleccionar —</option>
-                <option value="blank">📄 Desde Cero</option>
-                <option value="competitive">⚔️ Competitivo Estándar</option>
-                <option value="awp">🎯 Pro AWP</option>
-                <option value="cafe">☕ Café Internet / LAN</option>
-                <option value="performance">⚡ Máximo Rendimiento</option>
-                <option value="quality">✨ Máxima Calidad</option>
-              </select>
-            </div>
-
-            <div class="preview-actions" style="display: flex; gap: 8px; flex-wrap: wrap;">
-              <button id="btn-import-cfg" class="btn-secondary" style="flex: 1; justify-content: center; font-size: 11px; padding: 6px 8px; min-width: 70px;">
-                📥 Importar
-              </button>
-              <button id="btn-reset-cfg" class="btn-secondary danger" style="flex: 1; justify-content: center; font-size: 11px; padding: 6px 8px; min-width: 70px; background: rgba(255, 75, 75, 0.1); border-color: rgba(255, 75, 75, 0.2); color: #ff4b4b;">
-                ❌ Resetear
-              </button>
-              <button id="btn-copy" class="btn-secondary" style="flex: 1; justify-content: center; font-size: 11px; padding: 6px 8px; min-width: 70px;">
-                📋 Copiar
-              </button>
-              <button id="btn-download" class="btn-primary" style="flex: 1.5; justify-content: center; font-size: 11px; padding: 6px 8px; min-width: 100px;">
-                💾 Descargar
-              </button>
-            </div>
-
-            <div class="tandem-warning-box hidden" id="tandem-warning">
-              <span class="warning-icon">⚠️</span>
-              <span>Esta CFG funciona en conjunto con: <b id="tandem-cfg-name">otra_cfg.cfg</b></span>
-            </div>
-
-            <div class="preview-code-wrap" style="position: relative;">
-              <canvas id="cfg-preview-canvas" style="display: block; user-select: none; -webkit-user-select: none;"></canvas>
-            </div>
-
-            <div class="preview-instructions">
-              <div class="install-steps">
-                <div class="install-title">📁 Cómo instalar</div>
-                <div class="install-path" id="install-path">
-                  <span class="path-label">Steam:</span>
-                  <code>Steam/steamapps/common/Half-Life/cstrike/</code>
-                </div>
-                <div class="install-cmd">Abrí la consola con <kbd>~</kbd> y escribí: <code id="exec-cmd">exec config.cfg</code></div>
-              </div>
-            </div>
-          </div>
-          
-          <!-- Graffiti Preview View -->
-          <div id="graffiti-preview-content" class="hidden">
-            <div class="preview-header">
-              <div class="preview-title">
-                <svg viewBox="0 0 20 20" fill="none"><path d="M4 4h12v12H4V4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 8h6M7 11h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-                Vista Previa del Spray
-              </div>
-            </div>
-
-            <div class="preview-presets-bar" style="padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: flex-end; background: rgba(0, 0, 0, 0.15);">
-              <button id="btn-reset-spray" class="btn-secondary danger" style="padding: 4px 8px; font-size: 10px; height: auto; background: rgba(255, 75, 75, 0.1); border-color: rgba(255, 75, 75, 0.2); color: #ff4b4b; display: flex; align-items: center; gap: 4px; white-space: nowrap;">
-                ❌ Resetear
-              </button>
-            </div>
-            
-            <div class="preview-body-scroll">
-              <div class="spray-preview-wall">
-                <canvas id="spray-canvas" width="96" height="96"></canvas>
-              </div>
-              
-              <div class="spray-info-table">
-                <div class="spray-info-row">
-                  <span class="info-label">Dimensiones:</span>
-                  <span class="info-val" id="spray-dimensions">-</span>
-                </div>
-                <div class="spray-info-row">
-                  <span class="info-label">Píxeles Totales:</span>
-                  <span class="info-val" id="spray-total-pixels">-</span>
-                </div>
-                <div class="spray-info-row">
-                  <span class="info-label">Compatibilidad WAD3:</span>
-                  <span class="info-val" id="spray-compatibility">-</span>
-                </div>
-              </div>
-              
-              <div class="preview-instructions">
-                <div class="install-steps">
-                  <div class="install-title">📁 Cómo instalar el Spray</div>
-                  <div class="install-path" id="spray-install-path">
-                    <span class="path-label">Steam:</span>
-                    <code>Steam/steamapps/common/Half-Life/cstrike/</code>
-                  </div>
-                  <div class="install-cmd" id="spray-install-steps">
-                    1. Descargá el archivo <b>tempdecal.wad</b>.<br>
-                    2. Guardalo en la carpeta indicada.<br>
-                    3. <b>Importante:</b> Dale click derecho al archivo descargado, selecciona Propiedades y marca <b>"Solo lectura"</b> para evitar que el juego lo sobrescriba.
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          
-          <!-- GUI Preview View -->
-          <div id="gui-preview-content" class="hidden">
-            <div class="preview-header">
-              <div class="preview-title">
-                <svg viewBox="0 0 20 20" fill="none"><path d="M4 4h12v12H4V4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 8h6M7 11h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-                Vista Previa de Interfaz (GUI)
-              </div>
-            </div>
-
-            <div class="preview-presets-bar" style="padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px; background: rgba(0, 0, 0, 0.15);">
-              <span style="font-size: 11px; font-weight: 700; color: var(--text-2); white-space: nowrap;">⚡ Tema Predefinido:</span>
-              <select id="gui-preset-select" class="preset-select" style="flex: 1; max-width: 130px; padding: 4px 8px; font-size: 11px; height: auto;">
-                <option value="">— Seleccionar —</option>
-              </select>
-              <button id="btn-reset-gui" class="btn-secondary danger" style="padding: 4px 8px; font-size: 10px; height: auto; background: rgba(255, 75, 75, 0.1); border-color: rgba(255, 75, 75, 0.2); color: #ff4b4b; display: flex; align-items: center; gap: 4px; white-space: nowrap;">
-                ❌ Resetear
-              </button>
-            </div>
-            
-            <div class="preview-body-scroll">
-              <div style="padding: 16px;">
-                <div class="gui-preview-menu" id="gui-menu-preview-box">
-                  <!-- Classic CS 1.6 links on left -->
-                  <div class="gui-preview-left">
-                    <div class="gui-preview-link" id="gui-preview-link-accent" style="color: #00ff88;">Find Servers</div>
-                    <div class="gui-preview-link">Create Server</div>
-                    <div class="gui-preview-link">Options</div>
-                    <div class="gui-preview-link">Quit</div>
-                  </div>
-                  
-                  <!-- Mock Server Browser Dialog in center -->
-                  <div class="gui-preview-dialog-wrap">
-                    <div class="gui-preview-dialog" id="gui-dialog-box" style="background: #282020; border-color: #00ff88; color: #ffffff;">
-                      <div class="gui-preview-dialog-header">
-                        <span>Servers</span>
-                        <span id="gui-close-btn" style="color: #00ff88; font-weight: 900; cursor: pointer;">X</span>
-                      </div>
-                      <div class="gui-preview-dialog-body">
-                        <div class="gui-preview-dialog-row active" style="background: rgba(0, 255, 136, 0.15);"></div>
-                        <div class="gui-preview-dialog-row"></div>
-                        <div class="gui-preview-dialog-row"></div>
-                        <div class="gui-preview-dialog-row"></div>
-                      </div>
-                      <div class="gui-preview-dialog-footer">
-                        <button class="gui-preview-btn" style="border-color: #00ff88; color: #ffffff;">Connect</button>
-                        <button class="gui-preview-btn" style="border-color: #00ff88; color: #ffffff;">Close</button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="preview-instructions">
-                <div class="install-steps">
-                  <div class="install-title">📁 Cómo instalar la GUI</div>
-                  <div class="install-path" id="gui-install-path">
-                    <span class="path-label">Steam:</span>
-                    <code>Steam/steamapps/common/Half-Life/cstrike/resource/</code>
-                  </div>
-                  <div class="install-cmd">
-                    1. Descargá y copia <b>TrackerScheme.res</b> en la carpeta <code>resource</code>.<br>
-                    2. Descargá el <b>Fondo Slicado (ZIP)</b>, descomprimí las 12 imágenes <code>.tga</code> y pegalas dentro de la carpeta <code>resource/background</code>.
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          
-          <!-- Placeholder Preview View -->
-          <div id="placeholder-preview-content" class="hidden">
-            <div class="preview-header">
-              <div class="preview-title">Vista Previa de Aplicación</div>
-            </div>
-            <div class="placeholder-preview-body">
-              <div class="placeholder-preview-mock">
-                <span>PRÓXIMAMENTE</span>
-              </div>
-              <div class="placeholder-preview-note">
-                Seleccioná otra herramienta o vuelve a "CREAR CFG" para continuar con la edición.
-              </div>
-            </div>
-          </div>
-        </aside>
-
-      </div><!-- /main-workspace -->
-    </div><!-- /app-body -->
-  </div><!-- /app -->
-
-  <!-- ========== MODAL ========== -->
-  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
-    <div class="modal-backdrop" id="modal-backdrop"></div>
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 id="modal-title">Editor</h3>
-        <button id="modal-close" class="modal-close" aria-label="Cerrar">
-          <svg viewBox="0 0 20 20" fill="none"><path d="M5 5l10 10M5 15L15 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        </button>
-      </div>
-      <div id="modal-body" class="modal-body">
-        <!-- Dynamic content -->
-      </div>
-    </div>
+  <!-- Indicador Superior de Scroll Futurista (Cyber Laser Beam) -->
+  <div class="scroll-laser-track">
+    <div class="scroll-laser-bar" id="scroll-laser"></div>
   </div>
 
-  <!-- ========== IMPORT MODAL ========== -->
-  <div id="import-modal" class="modal hidden" role="dialog">
-    <div class="modal-backdrop" id="import-backdrop"></div>
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3>Importar CFG existente</h3>
-        <button class="modal-close" id="import-close">
-          <svg viewBox="0 0 20 20" fill="none"><path d="M5 5l10 10M5 15L15 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        </button>
+  <!-- Main Container -->
+  <main class="luvia-hero-container">
+
+    <!-- HERO IDENTITY SECTION -->
+    <section id="hero" class="luvia-profile-hero page-section">
+      <div class="profile-glow-ring">
+        <img src="img/1.webp" alt="Luvia GG" class="luvia-avatar">
+        <div class="online-status"><span class="pulse-dot"></span> EN LÍNEA</div>
       </div>
-      <div class="modal-body">
-        <p class="import-desc">Subí tu archivo <code>.cfg</code> o pegá el código directamente abajo:</p>
-        
-        <div class="file-upload-zone" id="file-upload-zone">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width: 28px; height: 28px; margin-bottom: 8px; color: var(--accent);">
-            <path d="M12 15V3m0 12l-4-4m4 4l4-4M4 17v1a2 2 0 002 2h12a2 2 0 002-2v-1" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span>Arrastrá tu archivo <b>.cfg</b> acá o <span style="color:var(--accent2);text-decoration:underline;">buscalo</span></span>
-          <input type="file" id="import-file-input" accept=".cfg" style="display: none;">
-        </div>
-
-        <textarea id="import-textarea" class="import-textarea" placeholder="// O pegá tu CFG aquí&#10;name &quot;Player&quot;&#10;sensitivity &quot;2.5&quot;&#10;..."></textarea>
-        <div class="import-actions">
-          <button id="import-parse" class="btn-primary">Cargar CFG</button>
-          <button id="import-cancel" class="btn-secondary">Cancelar</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========== DISCLAIMER MODAL ========== -->
-  <div id="disclaimer-modal" class="modal hidden" role="dialog">
-    <div class="modal-backdrop" id="disclaimer-backdrop"></div>
-    <div class="modal-box" style="max-width: 700px; width: 90%; border-color: rgba(255, 75, 75, 0.3);">
-      <div class="modal-header" style="border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px;">
-        <h3 style="color: #ff4b4b; display: flex; align-items: center; gap: 8px; margin: 0;">
-          <span>⚖️</span> Libre de Responsabilidad
-        </h3>
-        <button class="modal-close" id="disclaimer-close" aria-label="Cerrar">
-          <svg viewBox="0 0 20 20" fill="none"><path d="M5 5l10 10M5 15L15 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        </button>
-      </div>
-      <div class="modal-body" style="font-size: 12px; line-height: 1.6; color: var(--text-2); max-height: 420px; overflow-y: auto; padding-right: 8px;">
-        <p style="margin-top: 0; font-size: 13px;">
-          Esta aplicación web se encuentra en <strong>fase de pruebas y desarrollo activo</strong>. Al utilizar cualquier herramienta de este sitio (generador de CFG, conversión de sprays, personalización de menú/GUI, etc.), aceptas los siguientes términos:
-        </p>
-        
-        <div class="disclaimer-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 16px 0;">
-          <!-- Warning 1: VAC Bans -->
-          <div style="background: rgba(255, 75, 75, 0.04); border: 1px solid rgba(255, 75, 75, 0.15); border-radius: 8px; padding: 16px;">
-            <h4 style="margin: 0 0 8px 0; color: #ff4b4b; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px;">
-              <span>🚫</span> Baneos y Bloqueos
-            </h4>
-            <p style="margin: 0; font-size: 11.5px; color: var(--text-2); line-height: 1.5;">
-              No nos hacemos responsables de ningún tipo de baneo o penalización (VAC o servidores). <strong>Aclaración:</strong> Al ser modificaciones puramente estéticas y de configuración (que no otorgan ventajas competitivas ni afectan a otros jugadores), no deberían causar inconvenientes ni baneos, pero la responsabilidad final del uso es del usuario.
-            </p>
-          </div>
-
-          <!-- Warning 2: Game Crashes -->
-          <div style="background: rgba(255, 75, 75, 0.04); border: 1px solid rgba(255, 75, 75, 0.15); border-radius: 8px; padding: 16px;">
-            <h4 style="margin: 0 0 8px 0; color: #ff4b4b; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px;">
-              <span>⚠️</span> Errores en el Juego
-            </h4>
-            <p style="margin: 0; font-size: 11.5px; color: var(--text-2); line-height: 1.5;">
-              El uso de archivos personalizados (como <code>tempdecal.wad</code>, <code>TrackerScheme.res</code> o archivos de configuración <code>.cfg</code>) se realiza bajo tu propio riesgo. Podrían ocurrir crashes, fallos de renderizado o inestabilidad en el cliente de juego.
-            </p>
-          </div>
-        </div>
-        
-        <p style="margin-bottom: 0; font-size: 12px; background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border); border-radius: 8px; padding: 12px;">
-          <strong>Responsabilidad del Usuario:</strong> Es tu deber probar, revisar y validar cada archivo y comando antes de usarlo en partidas oficiales o competitivas. Al descargar o usar cualquier archivo generado en este sitio, eximes a <strong>Luvia</strong> y a sus desarrolladores de toda responsabilidad legal o técnica.
-        </p>
-      </div>
-      <div class="import-actions" style="margin-top: 20px; border-top: 1px solid var(--border); padding-top: 16px;">
-        <button id="disclaimer-accept" class="btn-primary" style="background: #ff4b4b; border-color: #ff4b4b; color: white; width: 100%; justify-content: center;">
-          Entendido
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========== DOWNLOAD AD MODAL ========== -->
-  <div id="download-ad-modal" class="modal hidden" role="dialog" aria-modal="true">
-    <div class="modal-backdrop" id="download-ad-backdrop"></div>
-    <div class="modal-box" style="max-width: 850px; width: 95%;">
-      <div class="modal-header">
-        <h3 id="download-ad-title">Preparando descarga</h3>
-        <button id="download-ad-close" class="modal-close" aria-label="Cerrar">
-          <svg viewBox="0 0 20 20" fill="none"><path d="M5 5l10 10M5 15L15 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        </button>
-      </div>
-      <div class="modal-body" style="display: flex; flex-direction: column; gap: 16px; align-items: center; text-align: center;">
-        
-        <!-- Retro Simulated Ad Banner Container -->
-        <div id="simulated-ad-container" class="simulated-ad-banner">
-          <div class="ad-badge">Publicidad</div>
-          <div id="simulated-ad-content" class="ad-content">
-            <!-- Simulated Content will be injected dynamically -->
-          </div>
-        </div>
-
-        <!-- File Details Card -->
-        <div class="file-details-card" id="download-file-card" style="width: 100%; text-align: left; padding: 12px 16px; background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border); border-radius: 8px; display: flex; align-items: center; gap: 12px;">
-          <div id="download-file-icon" style="font-size: 24px; min-width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: rgba(0, 255, 136, 0.05); border: 1px solid rgba(0, 255, 136, 0.15); border-radius: 6px; color: var(--accent);">📄</div>
-          <div style="flex: 1; min-width: 0;">
-            <div id="download-file-name" style="font-family: var(--font-head); font-weight: 700; color: var(--text-1); font-size: 13px; word-break: break-all; margin-bottom: 2px;">archivo.cfg</div>
-            <div id="download-file-desc" style="font-size: 11px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Configuración del cliente de CS 1.6</div>
-          </div>
-        </div>
-
-        <!-- Code Preview Card (for copy modal) -->
-        <div id="copy-code-preview-wrap" class="hidden" style="width: 100%; max-height: 180px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; background: #0a0f16; text-align: left;">
-          <canvas id="copy-preview-canvas" style="display: block; user-select: none; -webkit-user-select: none;"></canvas>
-        </div>
-
-        <!-- Generator preparation status / Progress block -->
-        <div id="download-ad-loader-section" style="width: 100%; display: flex; flex-direction: column; gap: 8px;">
-          <div style="display: flex; justify-content: space-between; align-items: center; font-size: 11px;">
-            <span id="download-ad-status-text" style="color: var(--text-2); font-weight: 500;">Generando archivo...</span>
-            <span id="download-ad-countdown-text" style="color: var(--accent); font-weight: 700;">10s</span>
-          </div>
-          <div class="download-progress-bar-wrap" style="width: 100%; height: 6px; background: rgba(255, 255, 255, 0.05); border-radius: 3px; overflow: hidden; position: relative;">
-            <div id="download-ad-progress" style="width: 0%; height: 100%; background: linear-gradient(90deg, var(--accent), #00ffd5); border-radius: 3px; transition: width 0.1s linear;"></div>
-          </div>
-          <p style="font-size: 10px; color: var(--text-3); text-align: left; margin: 0; line-height: 1.4;">
-            Por favor, espera a que se complete el procesamiento. Esto ayuda a mantener el sitio en línea gratis.
-          </p>
-        </div>
-
-        <!-- Final Download Confirm Action -->
-        <div id="download-ad-action-section" class="hidden" style="width: 100%;">
-          <button id="download-ad-confirm" class="btn-primary" style="width: 100%; justify-content: center; font-size: 13px; font-weight: 700; padding: 12px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 8px; box-shadow: 0 0 15px rgba(0, 255, 136, 0.2);">
-            <span>💾</span> ¡DESCARGAR AHORA!
-          </button>
-        </div>
-
-      </div>
-    </div>
-  </div>
-
-  <!-- ========== ADBLOCK DETECTOR MODAL ========== -->
-  <div id="adblock-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 99999999; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: rgba(5, 7, 12, 0.92); align-items: center; justify-content: center; padding: 20px; box-sizing: border-box;">
-    <div style="max-width: 480px; width: 100%; text-align: center; background: rgba(13, 17, 23, 0.98); border: 1px solid rgba(255, 68, 102, 0.4); box-shadow: 0 20px 50px rgba(0,0,0,0.9), 0 0 40px rgba(255, 68, 102, 0.25); border-radius: 16px; padding: 32px 24px; color: #fff; box-sizing: border-box;">
       
-      <div style="width: 64px; height: 64px; border-radius: 50%; background: rgba(255, 68, 102, 0.15); border: 1px solid rgba(255,68,102,0.4); color: #ff4466; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 20px auto;">
-        🛡️
+      <div class="profile-meta">
+        <div class="cyber-badge-live">
+          <span class="live-core"></span>
+          <span>OFFICIAL HUB // 2026</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="neon-text-pink">LUVIA</span> <span class="neon-text-blue">GG</span>
+        </h1>
+        <p class="hero-subtitle">Content Creator & Digital Producer</p>
+        <p class="profile-bio-text">
+          Bienvenid@ a mi espacio oficial. Conectate conmigo en mis redes sociales o descubrí mis herramientas & aplicaciones interactivas.
+        </p>
       </div>
+    </section>
 
-      <h2 style="font-family: sans-serif; font-size: 22px; font-weight: 700; color: #fff; margin: 0 0 12px 0; letter-spacing: 0.5px;">
-        Bloqueador de Anuncios Detectado
+    <!-- SECCIÓN REDES SOCIALES CYBER-GLASS -->
+    <section id="redes" class="luvia-section page-section">
+      <h2 class="section-title">
+        <span class="neon-text-pink">REDES</span> <span class="neon-text-blue">SOCIALES</span>
       </h2>
 
-      <p style="font-size: 13px; color: #8b97a8; line-height: 1.6; margin: 0 0 20px 0;">
-        Para que la aplicación funcione correctamente y puedas usar los generadores, herramientas y descargas al 100%, por favor desactiva tu AdBlocker / Anti-Publicidad en este sitio.
-      </p>
+      <div class="cyber-social-grid">
 
-      <div style="background: rgba(255, 255, 255, 0.03); border: 1px dashed rgba(255, 255, 255, 0.12); border-radius: 10px; padding: 14px; margin-bottom: 24px; text-align: left;">
-        <div style="font-size: 12px; font-weight: 600; color: #00ff88; margin-bottom: 6px; display: flex; align-items: center; gap: 6px;">
-          <span>💡</span> ¿Por qué pedimos esto?
-        </div>
-        <p style="font-size: 11px; color: #8b97a8; margin: 0; line-height: 1.5;">
-          Nuestra publicidad es mínima y no invasiva. Los bloqueadores interfieren con los scripts internos de la herramienta y deshabilitan funciones esenciales.
-        </p>
+        <!-- TikTok -->
+        <a href="https://www.tiktok.com/@luvia.gg" target="_blank" rel="noopener noreferrer" class="cyber-card tiktok-card">
+          <div class="card-icon-wrap">
+            <i class="fa-brands fa-tiktok"></i>
+          </div>
+          <div class="card-content">
+            <span class="card-title">TikTok</span>
+            <span class="card-handle">@luvia.gg</span>
+          </div>
+          <div class="card-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+        </a>
+
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/luvia.gg" target="_blank" rel="noopener noreferrer" class="cyber-card instagram-card">
+          <div class="card-icon-wrap">
+            <i class="fa-brands fa-instagram"></i>
+          </div>
+          <div class="card-content">
+            <span class="card-title">Instagram</span>
+            <span class="card-handle">@luvia.gg</span>
+          </div>
+          <div class="card-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+        </a>
+
+        <!-- Facebook -->
+        <a href="https://www.facebook.com/LuviaFace/" target="_blank" rel="noopener noreferrer" class="cyber-card facebook-card">
+          <div class="card-icon-wrap">
+            <i class="fa-brands fa-facebook"></i>
+          </div>
+          <div class="card-content">
+            <span class="card-title">Facebook</span>
+            <span class="card-handle">LuviaFace</span>
+          </div>
+          <div class="card-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+        </a>
+
+        <!-- X (Twitter) -->
+        <a href="https://x.com/luvia_gg" target="_blank" rel="noopener noreferrer" class="cyber-card x-card">
+          <div class="card-icon-wrap">
+            <i class="fa-brands fa-x-twitter"></i>
+          </div>
+          <div class="card-content">
+            <span class="card-title">X (Twitter)</span>
+            <span class="card-handle">@luvia_gg</span>
+          </div>
+          <div class="card-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+        </a>
+
+        <!-- Discord -->
+        <a href="https://discord.gg/Luviagg" target="_blank" rel="noopener noreferrer" class="cyber-card discord-card">
+          <div class="card-icon-wrap">
+            <i class="fa-brands fa-discord"></i>
+          </div>
+          <div class="card-content">
+            <span class="card-title">Discord</span>
+            <span class="card-handle">Comunidad Luviagg</span>
+          </div>
+          <div class="card-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+        </a>
+
+        <!-- OnlyFans (Troll Rickroll) -->
+        <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer" class="cyber-card onlyfans-card" title="Contenido Exclusivo 🔥">
+          <div class="card-icon-wrap">
+            <i class="fa-solid fa-fire"></i>
+          </div>
+          <div class="card-content">
+            <span class="card-title">OnlyFans</span>
+            <span class="card-handle">@luviagg (VIP)</span>
+          </div>
+          <div class="card-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+        </a>
+
       </div>
+    </section>
 
-      <button id="btn-recheck-adblock" style="width: 100%; justify-content: center; padding: 12px; font-weight: 700; font-size: 14px; background: linear-gradient(135deg, #ff4466, #e03150); border: none; border-radius: 8px; color: #fff; cursor: pointer; box-shadow: 0 4px 15px rgba(255, 68, 102, 0.3);">
-        🔄 Ya lo desactivé, verificar de nuevo
-      </button>
+    <!-- SECCIÓN APLICACIONES & PROYECTOS MINIMALISTAS -->
+    <section id="proyectos" class="luvia-section page-section">
+      <h2 class="section-title">
+        <span class="neon-text-blue">PROYECTOS</span> & <span class="neon-text-pink">APPS</span>
+      </h2>
 
-    </div>
-  </div>
+      <div class="apps-grid">
+        
+        <!-- TARJETA APP: CS CFG BUILDER -->
+        <a href="./app/cscfgbuilder/" class="app-card">
+          <div class="app-icon-wrap">
+            <i class="fa-solid fa-crosshair"></i>
+          </div>
+          <div class="app-info">
+            <div class="app-title-row">
+              <h3 class="app-name">CS 1.6 CFG Builder</h3>
+              <span class="app-chip">ONLINE</span>
+            </div>
+            <p class="app-desc">
+              Constructor modular de archivos CFG para Counter-Strike & CS2 con binds, cvars y optimización de FPS.
+            </p>
+          </div>
+          <div class="app-arrow-indicator">
+            <i class="fa-solid fa-arrow-right"></i>
+          </div>
+        </a>
 
-  <!-- ========== TOASTS ========== -->
-  <div id="toasts" aria-live="polite"></div>
+      </div>
+    </section>
 
-  <script src="js/partner-loader.js"></script>
-  <script src="js/data.js"></script>
-  <script src="js/ui.js"></script>
-  <script src="js/app.js"></script>
-  <script src="js/security-checker.js"></script>
+    <!-- Fin de secciones -->
+
+  </main>
+
+  <!-- Script Láser de Scroll Futurista -->
+  <script>
+    (function() {
+      const laser = document.getElementById('scroll-laser');
+
+      function onScroll() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+
+        if (laser) {
+          laser.style.width = progress + '%';
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
 
 </body>
 </html>

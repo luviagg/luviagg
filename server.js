@@ -135,12 +135,34 @@ ${sectionsHtml}
     return;
   }
 
-  // Servir archivos estáticos
+  // Servir archivos estáticos con soporte para subdirectorios e index.html
   let filePath = path.join(ROOT_DIR, urlPath === '/' ? 'index.html' : urlPath);
   if (urlPath === '/admin') filePath = path.join(ROOT_DIR, 'admin.html');
 
   fs.stat(filePath, (err, stats) => {
+    if (!err && stats.isDirectory()) {
+      filePath = path.join(filePath, 'index.html');
+      return fs.stat(filePath, (subErr, subStats) => {
+        if (subErr || !subStats.isFile()) {
+          res.statusCode = 404;
+          res.end('404 Not Found');
+          return;
+        }
+        res.statusCode = 200;
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        fs.createReadStream(filePath).pipe(res);
+      });
+    }
+
     if (err || !stats.isFile()) {
+      // Intento alternativo añadiendo .html si no tiene extensión
+      const htmlTry = filePath + '.html';
+      if (fs.existsSync(htmlTry)) {
+        res.statusCode = 200;
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        return fs.createReadStream(htmlTry).pipe(res);
+      }
+
       res.statusCode = 404;
       res.end('404 Not Found');
       return;

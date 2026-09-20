@@ -95,7 +95,8 @@
         // Intentar recargar js/partner-loader.js
         await new Promise((resolve) => {
           const script = document.createElement('script');
-          script.src = 'js/partner-loader.js?t=' + Date.now();
+          const basePath = window.location.pathname.includes('/app/') ? '../../' : '';
+          script.src = basePath + 'js/partner-loader.js?t=' + Date.now();
           script.onload = () => resolve();
           script.onerror = () => resolve();
           document.head.appendChild(script);
