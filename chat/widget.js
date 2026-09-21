@@ -3,7 +3,7 @@
 
   /* ============================================================
      LUVIA CHAT WIDGET — Sala Global con Google Auth
-     v3 — Lógica de suscripción simplificada y robusta
+     v4 — Solución definitiva a presencia, suscripciones y envíos
      ============================================================ */
 
   const FIREBASE_VERSION = '10.7.1';
@@ -37,6 +37,7 @@
   let windowOpen    = false;
   let unreadCount   = 0;
   let blinkTimer    = null;
+  let isSending     = false;
   const originalTitle = document.title;
 
   // ── Fallback avatar SVG ─────────────────────────────────────
@@ -81,12 +82,12 @@
       <!-- Barra inferior -->
       <div id="lc-bar">
         <div id="lc-bar-left">
-          <button id="lc-bar-toggle" class="lc-bar-btn">
+          <button id="lc-bar-toggle" class="lc-bar-btn" title="Abrir Chat Global">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
             <span>Chat</span>
             <div id="lc-badge" class="lc-hidden">0</div>
           </button>
-          <div id="lc-pill">
+          <div id="lc-online-pill">
             <span class="lc-pulse-dot"></span>
             <span id="lc-online-num">0</span>
             <span>online</span>
@@ -104,7 +105,7 @@
           <div id="lc-win-title">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
             Chat Global
-            <span id="lc-win-count"></span>
+            <span id="lc-win-online-count"></span>
           </div>
           <div id="lc-win-actions">
             <button id="lc-btn-users" title="Usuarios conectados">
@@ -144,7 +145,7 @@
           <!-- Input (visible cuando está logueado) -->
           <div id="lc-input-wrap" class="lc-hidden">
             <input id="lc-input" type="text" placeholder="Escribí un mensaje..." maxlength="400" autocomplete="off">
-            <button id="lc-btn-send">
+            <button id="lc-btn-send" title="Enviar mensaje">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
             </button>
           </div>
@@ -169,7 +170,7 @@
   }
 
   function fmtTime(ts) {
-    if (!ts) return '';
+    if (!ts) return 'ahora';
     const d    = ts.toDate ? ts.toDate() : new Date(ts);
     const now  = new Date();
     const diff = Math.floor((now - d) / 1000);
@@ -194,7 +195,8 @@
 
   /* ── Construir elemento de mensaje ─────────────────────────── */
   function buildMsg(data) {
-    const isMine = currentUser && data.uid === currentUser.uid;
+    const myUid  = (auth && auth.currentUser) ? auth.currentUser.uid : (currentUser ? currentUser.uid : null);
+    const isMine = myUid && data.uid === myUid;
     const name   = esc(data.displayName || 'Usuario');
     const txt    = esc(data.text || '');
     const ts     = fmtTime(data.timestamp);
@@ -223,13 +225,13 @@
   }
 
   /* ── Renderizar todos los mensajes ──────────────────────────── */
-  function renderMessages(snapshot) {
-    const list    = document.getElementById('lc-msgs-list');
+  function renderMessages(messages) {
+    const list = document.getElementById('lc-msgs-list');
     if (!list) return;
-    const wasLow  = isNearBottom();
+    const wasLow = isNearBottom();
 
     list.innerHTML = '';
-    if (snapshot.empty) {
+    if (!messages || messages.length === 0) {
       list.innerHTML = `<div class="lc-empty-chat">
         <div class="lc-welcome-icon">✨</div>
         <p>¡Sé el primero en escribir!</p>
@@ -237,26 +239,30 @@
       return;
     }
 
-    snapshot.forEach(doc => list.appendChild(buildMsg(doc.data())));
-
+    messages.forEach(msg => list.appendChild(buildMsg(msg)));
     if (wasLow) scrollToBottom();
   }
 
   /* ── Suscripción mensajes ───────────────────────────────────── */
-  // Regla: UNA sola suscripción activa en todo momento.
-  // Se cancela solo cuando el usuario hace logout.
-  function startMessages() {
-    if (messagesUnsub) return; // ya activa, no recrear
+  let cachedMessages = [];
 
-    let prevCount = -1; // -1 = primera carga (no notificar)
+  function startMessages() {
+    if (messagesUnsub) return;
+
+    let prevCount = -1;
 
     messagesUnsub = db.collection('chat-messages')
       .orderBy('timestamp', 'asc')
-      .limitToLast(80)
+      .limitToLast(100)
       .onSnapshot(snapshot => {
-        renderMessages(snapshot);
+        cachedMessages = [];
+        snapshot.forEach(doc => {
+          const data = doc.data();
+          cachedMessages.push(data);
+        });
 
-        // Notificación de mensajes nuevos solo cuando la ventana está cerrada
+        renderMessages(cachedMessages);
+
         const n = snapshot.size;
         if (!windowOpen && prevCount >= 0 && n > prevCount) {
           const diff = n - prevCount;
@@ -266,37 +272,59 @@
           startBlink();
         }
         prevCount = n;
-
-      }, err => console.error('[LuviaChat] messages error:', err));
+      }, err => {
+        console.warn('[LuviaChat] messages snapshot error:', err);
+      });
   }
 
   function stopMessages() {
-    if (messagesUnsub) { messagesUnsub(); messagesUnsub = null; }
+    if (messagesUnsub) {
+      messagesUnsub();
+      messagesUnsub = null;
+    }
   }
 
-  /* ── Suscripción usuarios online ────────────────────────────── */
+  /* ── Suscripción usuarios online con filtro de inactividad ───── */
   function startUsers() {
-    if (usersUnsub) return;
+    if (usersUnsub) {
+      usersUnsub();
+      usersUnsub = null;
+    }
 
     usersUnsub = db.collection('online-users')
       .where('online', '==', true)
       .onSnapshot(snapshot => {
-        const users = [];
-        snapshot.forEach(d => users.push(d.data()));
+        const now = Date.now();
+        const activeUsers = [];
 
-        const num     = document.getElementById('lc-online-num');
-        const winNum  = document.getElementById('lc-win-count');
-        if (num)    num.textContent    = users.length;
-        if (winNum) winNum.textContent = users.length ? `• ${users.length}` : '';
+        snapshot.forEach(d => {
+          const u = d.data();
+          let isRecent = true;
+          if (u.lastSeen) {
+            const seenMs = u.lastSeen.toDate ? u.lastSeen.toDate().getTime() : (u.lastSeen.seconds ? u.lastSeen.seconds * 1000 : 0);
+            // Si no emitió heartbeat en más de 2.5 minutos, considerarlo offline
+            if (seenMs && (now - seenMs > 150000)) {
+              isRecent = false;
+            }
+          }
+          if (isRecent) {
+            activeUsers.push(u);
+          }
+        });
+
+        const num    = document.getElementById('lc-online-num');
+        const winNum = document.getElementById('lc-win-online-count');
+        if (num)    num.textContent    = activeUsers.length;
+        if (winNum) winNum.textContent = activeUsers.length ? `• ${activeUsers.length}` : '';
 
         const list = document.getElementById('lc-users-list');
         if (!list) return;
-        if (!users.length) {
+        if (!activeUsers.length) {
           list.innerHTML = '<div class="lc-users-empty">Sin usuarios conectados</div>';
           return;
         }
         list.innerHTML = '';
-        users.forEach(u => {
+        activeUsers.forEach(u => {
           const el = document.createElement('div');
           el.className = 'lc-user-item';
           el.innerHTML = `
@@ -307,22 +335,30 @@
             <span class="lc-user-label">${esc(u.displayName || 'Usuario')}</span>`;
           list.appendChild(el);
         });
-      }, err => console.error('[LuviaChat] users error:', err));
+      }, err => {
+        console.warn('[LuviaChat] users snapshot warning:', err);
+      });
   }
 
   /* ── Enviar mensaje ─────────────────────────────────────────── */
   async function sendMessage() {
-    // Usar auth.currentUser (siempre fresco) con fallback al cache
+    if (isSending) return;
+
     const user = (auth && auth.currentUser) || currentUser;
-    if (!user) return;
+    if (!user) {
+      alert('Debes iniciar sesión con Google para enviar mensajes.');
+      return;
+    }
 
     const input = document.getElementById('lc-input');
+    const btn   = document.getElementById('lc-btn-send');
     if (!input) return;
     const text = input.value.trim();
     if (!text) return;
 
+    isSending = true;
     input.value = '';
-    input.focus();
+    if (btn) btn.disabled = true;
 
     try {
       await db.collection('chat-messages').add({
@@ -334,12 +370,18 @@
       });
     } catch (e) {
       console.error('[LuviaChat] send error:', e);
-      input.value = text; // devolver el texto si falló
+      input.value = text;
+      alert('Error al enviar el mensaje: ' + (e.message || 'Verifica tu conexión'));
+    } finally {
+      isSending = false;
+      if (btn) btn.disabled = false;
+      setTimeout(() => input.focus(), 50);
     }
   }
 
-  /* ── Presencia ──────────────────────────────────────────────── */
+  /* ── Presencia y Heartbeat ──────────────────────────────────── */
   async function setOnline(user) {
+    if (!user) return;
     try {
       await db.collection('online-users').doc(user.uid).set({
         uid:         user.uid,
@@ -351,26 +393,32 @@
 
       if (presenceTimer) clearInterval(presenceTimer);
       presenceTimer = setInterval(() => {
-        db.collection('online-users').doc(user.uid)
-          .update({ lastSeen: firebase.firestore.FieldValue.serverTimestamp() })
-          .catch(() => {});
-      }, 45000);
+        const u = auth.currentUser;
+        if (!u) return;
+        db.collection('online-users').doc(u.uid).update({
+          online:   true,
+          lastSeen: firebase.firestore.FieldValue.serverTimestamp()
+        }).catch(() => {});
+      }, 35000);
 
       window.addEventListener('beforeunload', () => setOffline(user.uid));
     } catch (e) {
-      console.error('[LuviaChat] presence error:', e);
+      console.warn('[LuviaChat] presence error:', e);
     }
   }
 
   function setOffline(uid) {
-    db.collection('online-users').doc(uid).update({ online: false }).catch(() => {});
+    if (!uid) return;
+    try {
+      db.collection('online-users').doc(uid).update({ online: false }).catch(() => {});
+    } catch (e) {}
   }
 
   /* ── Auth UI ────────────────────────────────────────────────── */
   function updateAuthUI(user) {
-    const userArea   = document.getElementById('lc-user-area');
-    const inputWrap  = document.getElementById('lc-input-wrap');
-    const loginWrap  = document.getElementById('lc-login-wrap');
+    const userArea  = document.getElementById('lc-user-area');
+    const inputWrap = document.getElementById('lc-input-wrap');
+    const loginWrap = document.getElementById('lc-login-wrap');
 
     if (user) {
       const first = esc((user.displayName || 'Usuario').split(' ')[0]);
@@ -399,15 +447,15 @@
     } catch (e) {
       if (e.code !== 'auth/popup-closed-by-user') {
         console.error('[LuviaChat] login error:', e);
+        alert('Error al autenticar: ' + e.message);
       }
     }
   }
 
   async function doLogout() {
-    if (currentUser) setOffline(currentUser.uid);
+    const u = auth.currentUser || currentUser;
+    if (u) setOffline(u.uid);
     if (presenceTimer) clearInterval(presenceTimer);
-    // Cancelar suscripción de mensajes al hacer logout (se recrea en próximo open)
-    stopMessages();
     try { await auth.signOut(); } catch (e) {}
   }
 
@@ -433,18 +481,17 @@
     win.classList.remove('lc-hidden');
     windowOpen = true;
 
-    // Limpiar notificaciones
     unreadCount = 0;
     const badge = document.getElementById('lc-badge');
     if (badge) { badge.textContent = '0'; badge.classList.add('lc-hidden'); }
     stopBlink();
 
-    // SIEMPRE sincronizar desde Firebase (nunca del cache local que puede ser stale)
     currentUser = (auth && auth.currentUser) ? auth.currentUser : currentUser;
     updateAuthUI(currentUser);
 
-    // Arrancar suscripción de mensajes si no está activa
+    // Asegurar suscripciones activas
     startMessages();
+    renderMessages(cachedMessages);
 
     scrollToBottom();
     if (currentUser) {
@@ -455,29 +502,23 @@
   function closeWindow() {
     document.getElementById('lc-window')?.classList.add('lc-hidden');
     windowOpen = false;
-    // NO cancelar la suscripción: sigue escuchando para notificaciones
   }
 
   /* ── Eventos ────────────────────────────────────────────────── */
   function initEvents() {
-    // Toggle ventana
     document.getElementById('lc-bar-toggle')?.addEventListener('click', () => {
       windowOpen ? closeWindow() : openWindow();
     });
 
-    // Cerrar / minimizar
     document.getElementById('lc-btn-close')?.addEventListener('click', closeWindow);
     document.getElementById('lc-btn-min')?.addEventListener('click', closeWindow);
 
-    // Panel de usuarios
     document.getElementById('lc-btn-users')?.addEventListener('click', () => {
       document.getElementById('lc-users-panel')?.classList.toggle('lc-hidden');
     });
 
-    // Login
     document.getElementById('lc-btn-login')?.addEventListener('click', doLogin);
 
-    // Enviar mensaje
     document.getElementById('lc-btn-send')?.addEventListener('click', sendMessage);
     document.getElementById('lc-input')?.addEventListener('keydown', e => {
       if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
@@ -487,21 +528,19 @@
   /* ── Auth state ─────────────────────────────────────────────── */
   function initAuth() {
     auth.onAuthStateChanged(async user => {
-      const hadUser = !!currentUser;
       currentUser = user;
       updateAuthUI(user);
 
       if (user) {
         await setOnline(user);
-        // Si había suscripción de un estado anónimo, reiniciarla para que
-        // los mensajes se rendericen con el contexto correcto (mío vs. ajeno)
-        if (messagesUnsub && !hadUser) {
-          stopMessages();
-          startMessages();
-        }
       } else {
         if (presenceTimer) clearInterval(presenceTimer);
       }
+
+      // Re-renderizar mensajes si ya estaban cargados para colorear correctamente mis mensajes
+      renderMessages(cachedMessages);
+      // Reiniciar startUsers para asegurar permisos y datos actualizados
+      startUsers();
     });
   }
 
@@ -512,6 +551,7 @@
     injectHTML();
     initEvents();
     initAuth();
+    startMessages();
     startUsers();
   }
 

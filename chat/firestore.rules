@@ -26,8 +26,8 @@ service cloud.firestore {
 
     // ── PRESENCIA / USUARIOS ONLINE ───────────────────────
     match /online-users/{userId} {
-      // Todos los autenticados pueden ver quién está online
-      allow read: if request.auth != null;
+      // Permitir lectura a cualquiera (para que el contador y lista funcionen desde el inicio)
+      allow read: if true;
       
       // Cada usuario solo puede escribir su propio estado
       allow write: if request.auth != null
