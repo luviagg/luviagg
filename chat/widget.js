@@ -340,7 +340,9 @@
       });
   }
 
-  /* ── Enviar mensaje ─────────────────────────────────────────── */
+  const ADMIN_EMAILS = ['myluvia.gg@gmail.com'];
+
+  /* ── Enviar mensaje & Comandos Admin ────────────────────────── */
   async function sendMessage() {
     if (isSending) return;
 
@@ -355,6 +357,50 @@
     if (!input) return;
     const text = input.value.trim();
     if (!text) return;
+
+    // Comando de Administrador para Limpiar Chat: /clear o /limpiar
+    if (text.toLowerCase() === '/clear' || text.toLowerCase() === '/limpiar') {
+      const userEmail = (user.email || '').toLowerCase();
+      if (!ADMIN_EMAILS.includes(userEmail)) {
+        alert('Comando reservado para el Administrador del sitio.');
+        input.value = '';
+        return;
+      }
+
+      if (!confirm('¿Deseas vaciar y borrar todos los mensajes del chat? Esta acción no se puede deshacer.')) {
+        return;
+      }
+
+      isSending = true;
+      input.value = '';
+      if (btn) btn.disabled = true;
+
+      try {
+        const snap = await db.collection('chat-messages').get();
+        const batch = db.batch();
+        snap.forEach(doc => {
+          batch.delete(doc.ref);
+        });
+        await batch.commit();
+
+        // Mensaje de sistema informativo tras la purga
+        await db.collection('chat-messages').add({
+          uid:         'system',
+          displayName: '🛡️ Moderación',
+          photoURL:    '',
+          text:        'El chat ha sido vaciado por el administrador.',
+          timestamp:   firebase.firestore.FieldValue.serverTimestamp()
+        });
+      } catch (err) {
+        console.error('[LuviaChat] error al limpiar chat:', err);
+        alert('Error al vaciar chat: ' + err.message);
+      } finally {
+        isSending = false;
+        if (btn) btn.disabled = false;
+        setTimeout(() => input.focus(), 50);
+      }
+      return;
+    }
 
     isSending = true;
     input.value = '';

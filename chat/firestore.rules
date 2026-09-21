@@ -7,21 +7,18 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // ── MENSAJES DEL CHAT GLOBAL ──────────────────────────
+    // Mensajes del Chat Global
     match /chat-messages/{messageId} {
-      // Cualquiera (incluso no logueado) puede leer los mensajes
       allow read: if true;
-      
-      // Solo usuarios autenticados pueden escribir,
-      // y solo con su propio uid
       allow create: if request.auth != null
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.text is string
         && request.resource.data.text.size() > 0
         && request.resource.data.text.size() <= 400;
-      
-      // Nadie puede editar ni borrar mensajes (inmutables)
-      allow update, delete: if false;
+      allow update: if false;
+      // Solo el administrador autorizado puede purgar o borrar mensajes
+      allow delete: if request.auth != null
+        && request.auth.token.email in ['myluvia.gg@gmail.com'];
     }
 
     // ── PRESENCIA / USUARIOS ONLINE ───────────────────────
