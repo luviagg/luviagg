@@ -6,7 +6,24 @@
   <title>LuvIA | Infraestructura & Portafolio de Luvia GG</title>
   <meta name="description" content="Sitio Oficial de Luvia GG. Portafolio Cyber-Premium, Redes Sociales y Proyectos Interactivos.">
   <meta name="theme-color" content="#0a0a0a">
-  
+  <link rel="canonical" href="https://luviagg.github.io/">
+
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://luviagg.github.io/">
+  <meta property="og:title" content="LuvIA | Portafolio de Luvia GG">
+  <meta property="og:description" content="Sitio Oficial de Luvia GG. Conectate en mis redes sociales y descubrí mis herramientas y proyectos interactivos.">
+  <meta property="og:image" content="https://luviagg.github.io/img/1.webp">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="LuvIA by Luvia GG">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@luvia_gg">
+  <meta name="twitter:title" content="LuvIA | Portafolio de Luvia GG">
+  <meta name="twitter:description" content="Sitio Oficial de Luvia GG. Redes sociales y proyectos interactivos.">
+  <meta name="twitter:image" content="https://luviagg.github.io/img/1.webp">
+
   <!-- Google Fonts Outfit & FontAwesome 6 CDN -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,6 +32,11 @@
   
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/webp" href="img/1.webp">
+
+  <!-- Espacio para la barra de chat fija en la base -->
+  <style>
+    body.luvia-brand-body { padding-bottom: 58px; }
+  </style>
 </head>
 <body class="luvia-brand-body">
 
@@ -158,6 +180,63 @@
           </div>
         </a>
 
+        <!-- TARJETA APP: GRAFITI MAKER -->
+        <a href="./app/grafiti/img2tempdecal-main/web/" class="app-card">
+          <div class="app-icon-wrap">
+            <i class="fa-solid fa-spray-can-sparkles"></i>
+          </div>
+          <div class="app-info">
+            <div class="app-title-row">
+              <h3 class="app-name">Grafiti Maker</h3>
+              <span class="app-chip">ONLINE</span>
+            </div>
+            <p class="app-desc">
+              Convierte cualquier imagen en un spray personalizado para CS 1.6. Genera tu <code>tempdecal.wad</code> al instante.
+            </p>
+          </div>
+          <div class="app-arrow-indicator">
+            <i class="fa-solid fa-arrow-right"></i>
+          </div>
+        </a>
+
+        <!-- TARJETA APP: AUDIO TRIMMER -->
+        <a href="./tools/audio-trimmer/" class="app-card">
+          <div class="app-icon-wrap">
+            <i class="fa-solid fa-scissors"></i>
+          </div>
+          <div class="app-info">
+            <div class="app-title-row">
+              <h3 class="app-name">Audio Trimmer</h3>
+              <span class="app-chip">ONLINE</span>
+            </div>
+            <p class="app-desc">
+              Recortá y ajustá clips de audio directamente en el navegador, sin instalar nada.
+            </p>
+          </div>
+          <div class="app-arrow-indicator">
+            <i class="fa-solid fa-arrow-right"></i>
+          </div>
+        </a>
+
+        <!-- TARJETA APP: GIF MAKER -->
+        <a href="./tools/gif-generator/" class="app-card">
+          <div class="app-icon-wrap">
+            <i class="fa-solid fa-film"></i>
+          </div>
+          <div class="app-info">
+            <div class="app-title-row">
+              <h3 class="app-name">GIF Maker</h3>
+              <span class="app-chip">ONLINE</span>
+            </div>
+            <p class="app-desc">
+              Generá GIFs animados desde tus imágenes o videos directamente en el navegador.
+            </p>
+          </div>
+          <div class="app-arrow-indicator">
+            <i class="fa-solid fa-arrow-right"></i>
+          </div>
+        </a>
+
       </div>
     </section>
 
@@ -184,6 +263,8 @@
       onScroll();
     })();
   </script>
+  <!-- ===== CHAT WIDGET ===== -->
+  <script src="./chat/widget.js" defer></script>
 
 </body>
 </html>

@@ -21,14 +21,15 @@ const MIME_TYPES = {
 const server = http.createServer((req, res) => {
   const urlPath = req.url.split('?')[0];
 
-  // API Endpoint para guardar secciones, redes y publicidad en index.html
+  // API Endpoint para guardar secciones, redes y publicidad en app/cscfgbuilder/index.html
   if (req.method === 'POST' && urlPath === '/api/save-networks') {
     let body = '';
     req.on('data', chunk => body += chunk.toString());
     req.on('end', () => {
       try {
         const data = JSON.parse(body);
-        const indexPath = path.join(ROOT_DIR, 'index.html');
+        // Los marcadores dinámicos viven en el CFG Builder, no en el index raíz
+        const indexPath = path.join(ROOT_DIR, 'app', 'cscfgbuilder', 'index.html');
         let htmlContent = fs.readFileSync(indexPath, 'utf8');
 
         // Construir bloques HTML dinámicos para cada Sección
@@ -105,31 +106,36 @@ ${sectionsHtml}
   if (req.method === 'POST' && urlPath === '/api/publish-github') {
     console.log('🚀 Iniciando publicación a GitHub desde servidor local...');
 
-    exec('git add .', { cwd: ROOT_DIR }, (addErr) => {
-      const commitMsg = `admin: update sections and ads (${new Date().toLocaleString()})`;
-      exec(`git commit -m "${commitMsg}"`, { cwd: ROOT_DIR }, () => {
-        
-        exec('git push origin main', { cwd: ROOT_DIR }, (pushErr, stdout, stderr) => {
-          res.setHeader('Content-Type', 'application/json');
-          if (pushErr) {
-            console.error('❌ Error o cancelación en git push:', stderr || pushErr.message);
-            res.statusCode = 500;
+    // Detectar la rama actual automáticamente
+    exec('git rev-parse --abbrev-ref HEAD', { cwd: ROOT_DIR }, (branchErr, branchName) => {
+      const branch = (branchErr || !branchName.trim()) ? 'main' : branchName.trim();
+
+      exec('git add .', { cwd: ROOT_DIR }, (addErr) => {
+        const commitMsg = `admin: update sections and ads (${new Date().toLocaleString()})`;
+        exec(`git commit -m "${commitMsg}"`, { cwd: ROOT_DIR }, () => {
+          
+          exec(`git push origin ${branch}`, { cwd: ROOT_DIR }, (pushErr, stdout, stderr) => {
+            res.setHeader('Content-Type', 'application/json');
+            if (pushErr) {
+              console.error('❌ Error o cancelación en git push:', stderr || pushErr.message);
+              res.statusCode = 500;
+              return res.end(JSON.stringify({
+                success: false,
+                message: 'Error al subir los cambios a GitHub. Verificá la ventana de credenciales de Windows.',
+                details: stderr || pushErr.message
+              }));
+            }
+
+            console.log('✅ Publicación a GitHub completada exitosamente.');
+            res.statusCode = 200;
             return res.end(JSON.stringify({
-              success: false,
-              message: 'Error al subir los cambios a GitHub. Verificá la ventana de credenciales de Windows.',
-              details: stderr || pushErr.message
+              success: true,
+              message: `¡Cambios subidos y publicados exitosamente en GitHub Pages! (rama: ${branch})`,
+              details: stdout
             }));
-          }
+          });
 
-          console.log('✅ Publicación a GitHub completada exitosamente.');
-          res.statusCode = 200;
-          return res.end(JSON.stringify({
-            success: true,
-            message: '¡Cambios subidos y publicados exitosamente en GitHub Pages!',
-            details: stdout
-          }));
         });
-
       });
     });
     return;

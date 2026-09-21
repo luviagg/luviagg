@@ -254,9 +254,14 @@
       </div>
     </div>
 
+    <!-- BOTÓN GUARDAR CAMBIOS (solo archivo local) -->
+    <button type="button" id="btn-save" class="btn-submit" style="background: linear-gradient(135deg, #0099ff, #0066cc); box-shadow: 0 4px 20px rgba(0, 153, 255, 0.25); margin-bottom: 12px;">
+      <span>💾</span> GUARDAR CAMBIOS EN ARCHIVO LOCAL
+    </button>
+
     <!-- BOTÓN PUBLICAR EN GITHUB -->
     <button type="button" id="btn-deploy" class="btn-submit">
-      <span>🚀</span> GUARDAR Y PUBLICAR DIRECTO EN GITHUB
+      <span>🚀</span> PUBLICAR EN GITHUB (git push)
     </button>
 
     <div id="deploy-status" class="status-msg"></div>
@@ -360,13 +365,19 @@
     // Cargar render inicial
     renderSections();
 
-    // Guardar y publicar
-    document.getElementById('btn-deploy').addEventListener('click', async () => {
+    // Función auxiliar para mostrar el estado
+    function showStatus(cls, msg) {
       const statusDiv = document.getElementById('deploy-status');
-      const btn = document.getElementById('btn-deploy');
+      statusDiv.className = 'status-msg ' + cls;
+      statusDiv.innerText = msg;
+    }
 
+    // BOTÓN: Guardar cambios en archivo local (CFG Builder)
+    document.getElementById('btn-save').addEventListener('click', async () => {
+      const btn = document.getElementById('btn-save');
+      const statusDiv = document.getElementById('deploy-status');
       btn.disabled = true;
-      btn.innerHTML = '⏳ Guardando secciones y preparando publicación...';
+      btn.innerHTML = '⏳ Guardando...';
       statusDiv.className = 'status-msg';
       statusDiv.style.display = 'none';
 
@@ -382,6 +393,28 @@
           })
         });
 
+        const saveData = await saveRes.json();
+        if (saveRes.ok && saveData.success) {
+          showStatus('success', '✅ Cambios guardados correctamente en el archivo local. Ya podés publicar en GitHub.');
+        } else {
+          throw new Error(saveData.error || 'Error al guardar el archivo.');
+        }
+      } catch (err) {
+        showStatus('error', `❌ Error al guardar: ${err.message}`);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '💾 GUARDAR CAMBIOS EN ARCHIVO LOCAL';
+      }
+    });
+
+    // BOTÓN: Publicar en GitHub (git push)
+    document.getElementById('btn-deploy').addEventListener('click', async () => {
+      const btn = document.getElementById('btn-deploy');
+      btn.disabled = true;
+      btn.innerHTML = '⏳ Subiendo a GitHub...';
+      document.getElementById('deploy-status').className = 'status-msg';
+
+      try {
         const res = await fetch('/api/publish-github', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' }
@@ -390,18 +423,16 @@
         const data = await res.json();
 
         if (res.ok && data.success) {
-          statusDiv.className = 'status-msg success';
-          statusDiv.innerText = '✅ ' + data.message;
+          showStatus('success', '🚀 ' + data.message);
         } else {
           throw new Error(data.message || data.details || 'Error al publicar.');
         }
 
       } catch (err) {
-        statusDiv.className = 'status-msg error';
-        statusDiv.innerText = `❌ Error: ${err.message}`;
+        showStatus('error', `❌ Error: ${err.message}`);
       } finally {
         btn.disabled = false;
-        btn.innerHTML = '🚀 GUARDAR Y PUBLICAR DIRECTO EN GITHUB';
+        btn.innerHTML = '🚀 PUBLICAR EN GITHUB (git push)';
       }
     });
   </script>
